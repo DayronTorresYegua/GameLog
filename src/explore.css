@@ -1,0 +1,58 @@
+.explore-top, .browse-year, .discover-art > span:not(.blank-cover,.cover) {
+  display: flex; align-items: center;
+}
+.explore-top { justify-content: space-between; margin: 6px 0 20px; gap: 8px }
+.explore-top h2 { font-size: 24px }
+.explore-top .reset-filters { margin: 0 }
+.browse-tools { display: grid; grid-template-columns: minmax(230px,1fr) 215px 200px 125px; gap: 12px; margin-bottom: 26px }
+.browse-tools .popup, .browse-tools label { min-width: 0 }
+.browse-tools .control { width: 100%; justify-content: flex-start }
+.browse-tools .control svg:last-child { margin-left: auto }
+.browse-year { position: relative; color: var(--soft); background: var(--panel); border: 1px solid var(--border); border-radius: 9px }
+.browse-year svg { position: absolute; pointer-events: none; left: 12px }
+.browse-year svg:last-child { left: auto; right: 12px }
+.browse-year select { appearance: none; width: 100%; padding: 0 32px 0 37px; height: 39px; font-size: 13px; font-weight: 500 }
+.browse-year select option { background: var(--panel); color: var(--soft) }
+.browse-year.filtered, .browse-year:focus-within { border-color: var(--accent); color: var(--accent) }
+.discover-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 26px 20px }
+.discover-card { min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: start; gap: 5px }
+.discover-art { position: relative; display: block; aspect-ratio: 2/3; overflow: hidden; background: var(--panel); border-radius: 9px; margin-bottom: 6px }
+.discover-art > .cover, .discover-art > .blank-cover { position: absolute; inset: 0 }
+.discover-art > span:not(.cover,.blank-cover) { position: absolute; bottom: 10px; left: 10px; background: #071321e8; color: #edf6ff; font-size: 12px; gap: 6px; padding: 0 10px; height: 30px; border-radius: 6px; backdrop-filter: blur(7px) }
+.discover-art .add-title svg { color: var(--accent) }
+.discover-card strong, .discover-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.discover-card strong { font-weight: 600; color: #d3e6f9; font-size: 15px; letter-spacing: -.015em }
+.discover-meta { color: var(--muted); font-weight: 440; font-size: 13px }
+.discover-card:hover strong { color: var(--accent) }
+.discover-card:hover .discover-art { box-shadow: 0 0 0 2px var(--accent) }
+.discover-card:hover .discover-art .add-title { background: var(--accent); color: var(--bg) }
+.discover-card:hover .add-title svg { color: var(--bg) }
+.browse-more { display: flex; margin: 34px auto 0 }
+.browse-error { text-align: center; margin-top: 20px; color: var(--muted) }
+@media (max-width: 1160px) {
+  .discover-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px 16px }
+}
+@media (max-width: 950px) {
+  .discover-grid { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .browse-tools { grid-template-columns: 1fr 1fr 130px }
+  .browse-tools .search-field { grid-column: 1/-1 }
+}
+@media (max-width: 720px) {
+  .discover-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .section-bar nav { gap: 18px }
+  .section-bar nav button { font-size: 13px; gap: 5px }
+}
+@media (max-width: 570px) {
+  .discover-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 14px }
+  .discover-card strong { font-size: 14px }
+  .explore-top h2 { font-size: 20px }
+  .explore-top .reset-filters { font-size: 12px; gap: 3px }
+  .browse-tools { grid-template-columns: 1fr 1fr 76px; gap: 8px; margin-bottom: 18px }
+  .browse-tools .control svg:first-child, .browse-year svg:first-child { display: none }
+  .browse-tools .control, .browse-year select { padding: 0 8px; gap: 3px; font-size: 12px }
+  .browse-year svg:last-child { right: 7px }
+  .section-bar nav { gap: 0 }
+}
+@media (max-width: 370px) {
+  .section-bar nav button { font-size: 11.5px }
+}

@@ -1,0 +1,51 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+import os
+
+Path('.test-results').mkdir(exist_ok=True)
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel='chrome',headless=True)
+    for width in [1440,390]:
+        page = browser.new_page(viewport={'width':width, 'height':920},locale='es-ES')
+        errors=[]
+        page.on('pageerror',lambda e: errors.append(str(e)))
+        page.set_default_timeout(7000)
+        page.goto(os.environ.get('GAMELOG_URL','http://127.0.0.1:5173/'),wait_until='networkidle')
+        def btn(name):
+            return page.get_by_role('button',name=name,exact=True)
+        btn('Explorar').click()
+        cards=page.locator('.discover-card')
+        expect(cards).to_have_count(24)
+        page.wait_for_timeout(800)
+        page.screenshot(path=f'.test-results/explore-{width}.png')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        btn('Ver más juegos').click()
+        expect(cards).to_have_count(48)
+        btn('Plataforma').click()
+        btn('Switch').click()
+        btn('Género').click()
+        btn('Plataformas').click()
+        page.get_by_label('Año de salida').select_option('2017')
+        query=page.get_by_label('Buscar en el catálogo')
+        query.fill('Mario Odyssey')
+        btn('Añadir Super Mario Odyssey').click()
+        expect(page.locator('.fixed-info').first).to_have_text('Switch')
+        page.locator('dialog [type=submit]').click()
+        expect(btn('Editar Super Mario Odyssey')).to_contain_text('Por jugar')
+        expect(query).to_have_value('Mario Odyssey')
+        btn('Editar Super Mario Odyssey').click()
+        btn('Estado · Por jugar').click()
+        page.locator('.editor-status .menu').get_by_text('Jugando').click()
+        btn('Guardar cambios').click()
+        expect(btn('Editar Super Mario Odyssey')).to_contain_text('Jugando')
+        btn('Limpiar filtros').click()
+        query.fill('pokemon esmeralda')
+        expect(btn('Añadir Pokémon Esmeralda')).to_be_visible()
+        btn('Biblioteca').click()
+        expect(btn('Editar Super Mario Odyssey')).to_have_count(1)
+        page.reload(wait_until='networkidle')
+        expect(btn('Editar Super Mario Odyssey')).to_have_count(1)
+        assert not errors,errors
+        print(width,'OK')
+        page.close()
+    browser.close()

@@ -1,0 +1,150 @@
+dialog {
+  --pad: 25px;
+  width: min(94vw, 580px); margin: auto; max-width: 96vw; max-height: 93dvh;
+  color: #f7f7fa; background: #162332; border: 1px solid #2a4156; border-radius: 18px;
+  box-shadow: 0 30px 100px #000b; padding: 0; scrollbar-width: thin; overscroll-behavior: contain;
+}
+dialog::backdrop { background: #06060bb3; backdrop-filter: blur(5px) }
+dialog[open] { animation: fade .16s ease-out }
+@keyframes fade { from { opacity: 0; transform: translateY(6px) } }
+.dialog-content { padding: var(--pad) }
+.dialog-heading, .dialog-actions, .result, .existing, .tracking { display: flex; align-items: center }
+.dialog-heading { gap: 10px; margin-bottom: 20px }
+.dialog-heading h2 { font-size: 23px; flex: 1 }
+.dialog-heading .icon-btn:last-child { margin-right: -5px }
+.dialog-heading .icon-btn:first-child { margin-left: -5px }
+.dialog-actions { justify-content: flex-end; gap: 10px; padding-top: 20px; border-top: 1px solid var(--border); margin-top: 21px }
+.dialog-actions .delete { margin-right: auto; color: var(--red) }
+.dialog-actions .delete:hover { background: #ff727b1a }
+.search-dialog { width: min(94vw, 540px) }
+.search-dialog .search-field { background: #121216; height: 45px; flex-shrink: 0 }
+.search-dialog .search-field input { font-size: 14px }
+.results-caption { margin: 21px 0 9px; color: var(--muted); font-size: 12px; font-weight: 650 }
+.results { margin-inline: -8px; padding-right: 3px; height: clamp(135px, 44dvh, 410px); overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain }
+.result { width: 100%; padding: 8px; gap: 15px; border-radius: 9px; justify-content: flex-start }
+.result .cover, .result .blank-cover { flex-shrink: 0; width: 42px; height: 57px; border-radius: 5px }
+.result-copy { flex: 1; display: grid; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 450; overflow-wrap: anywhere }
+.result strong { color: #f1f1f5; font-size: 14px; font-weight: 630; line-height: 1.35 }
+.result > svg { margin-right: 5px; color: var(--muted) }
+.result:hover, .result:focus-visible { background: #20364b; outline-offset: -2px }
+.result:hover > svg { color: var(--accent) }
+.existing { font-size: 12px; gap: 5px; color: #a4d5ba; font-weight: 500; white-space: nowrap }
+.results p { color: var(--muted); text-align: center; padding: 30px 15px; line-height: 1.65 }
+.spin { animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.search-dialog .dialog-actions { margin-top: 12px; padding-top: 18px }
+.manual { width: 100% }
+.edit-fields { display: grid; grid-template-columns: 144px minmax(0,1fr); gap: 21px }
+.art-picker { position: relative; min-height: 212px }
+.art-picker button { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; height: 100%; width: 100% }
+.pick-overlay { position: absolute; display: flex; align-items: center; justify-content: center; gap: 6px; background: #0a0a0cc9; font-size: 12px; width: 100%; height: 34px; bottom: 0; color: white; backdrop-filter: blur(6px) }
+.art-picker button:hover .pick-overlay { color: var(--accent) }
+.art-picker .blank-cover { font-size: 14px; padding-bottom: 30px }
+.basic-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px }
+.span-all { grid-column: 1/-1 }
+.editor-status { display: grid; gap: 7px; color: var(--soft); font-size: 12.5px; font-weight: 570 }
+.state-control, .fixed-info {
+  display: flex; align-items: center; justify-content: flex-start; min-height: 40px;
+  width: 100%; background: #1e3246; border-radius: 8px; padding: 6px 10px;
+  font-size: 13px; font-weight: 500; color: #eeeef4; overflow-wrap: anywhere;
+}
+.state-control { background: #0c1926; border: 1px solid var(--border); white-space: nowrap }
+.state-control svg { margin-left: auto }
+.state-control:hover, .state-control[aria-expanded=true] { border-color: var(--accent) }
+.editor-status .menu button[aria-pressed=true] { background: #ffffff0a }
+.game-name { color: white; font: 730 18px/1.3 var(--heading); overflow-wrap: anywhere }
+.play-dates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 13px; margin-bottom: 14px }
+.play-dates small { grid-column: 1/-1; color: var(--muted); font-size: 12px }
+.play-dates input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .8 }
+.edit-dialog label { display: grid; gap: 7px; font-size: 12.5px; font-weight: 570; color: var(--soft); min-width: 0 }
+.edit-dialog :is(input, textarea, select) {
+  height: 40px; width: 100%; padding: 0 11px; font-size: 13.5px; font-weight: 420; background: #0c1926; color: white; border-radius: 8px;
+}
+.edit-dialog label select { padding-right: 2px; text-overflow: ellipsis }
+.edit-dialog label textarea[rows] { resize: vertical; min-height: 80px; height: auto; padding: 10px 11px }
+.tracking { gap: 13px; margin: 17px 0; align-items: flex-end }
+.tracking label { flex: 1 }
+.tracking button { height: 40px; font-size: 13px; min-width: 122px }
+.fav-button.loved { border-color: #ff687675; background: #ff68760e; color: #ff7d88 }
+.confirm { width: min(94vw, 450px) }
+.confirm p { color: #c4c4cf; line-height: 1.65 }
+.confirm .danger { background: #f56c77; color: #170809 }
+.confirm .danger:hover { background: #ff8a93 }
+.form-error { color: #ff929a; font-size: 13px; margin-top: 12px }
+.profile-editor { width: min(94vw, 590px) }
+.photo-actions, .background-label, .choose-image span { display: flex; align-items: center; gap: 10px }
+.profile-picture { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 18px; margin-bottom: 16px }
+.profile-picture .default-avatar { width: 72px; border-radius: 8px; image-rendering: pixelated }
+.photo-actions { flex-wrap: wrap }
+.crop-tip { font-size: 13px; color: var(--muted); margin: -5px 0 15px }
+.crop-avatar { display: contents }
+.crop-avatar .crop-frame { width: clamp(105px, 30vw, 150px) }
+.crop-avatar .crop-tools { grid-column: 1/-1; grid-row: 2 }
+.crop-frame {
+  position: relative; overflow: hidden; border-radius: 7px; cursor: grab; background: var(--bg);
+  touch-action: none; user-select: none; outline: 1px solid #ffffff22;
+}
+.crop-frame:focus-visible { outline: 2px solid var(--accent) }
+.crop-frame:active { cursor: grabbing }
+.crop-frame:active::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent calc(100% - 1px), #ffffff66 0) 0 0 / 33.333% 100%,
+              linear-gradient(transparent calc(100% - 1px), #ffffff66 0) 0 0 / 100% 33.333%;
+}
+.crop-tools { display: flex; align-items: center; gap: 10px; height: 34px; color: var(--soft); font-variant-numeric: tabular-nums; font-size: 13px }
+.crop-background .crop-tools { margin-top: 6px }
+.crop-tools span { width: 39px; text-align: right }
+.profile-editor .crop-tools input[type=range] {
+  flex: 1; cursor: pointer; accent-color: var(--accent); height: 24px; padding: 0; background: transparent; border: 0;
+}
+.crop-tools input:focus-visible { outline: 1px solid var(--accent) }
+.background-label, .background-label div { flex-wrap: wrap }
+.background-label div { display: flex; gap: 15px }
+.background-label div button:first-child { color: var(--accent) }
+@media (max-width: 430px) {
+  .profile-picture { column-gap: 12px }
+  .photo-actions { gap: 3px }
+  .photo-actions .secondary { font-size: 12px; padding: 0 9px }
+}
+.profile-picture .delete { color: var(--red) }
+.background-label { margin: 20px 0 8px; justify-content: space-between; font-size: 13px; color: var(--soft); font-weight: 570 }
+.background-label button { color: var(--red); font-size: 12px }
+.choose-image { width: 100%; height: 118px; background: #0c1926 center / cover; border: 1px dashed #52525e; border-radius: 10px }
+.choose-image span { background: #1b3045f2; font-size: 13px; border-radius: 8px; padding: 10px 14px; gap: 8px }
+.choose-image:hover { border-color: var(--accent) }
+.profile-editor small { display: block; font-size: 12px; color: var(--muted); margin-top: 8px }
+@media (max-width: 570px) {
+  dialog { --pad: 17px; border-radius: 15px }
+  .dialog-heading { margin-bottom: 16px }
+  .dialog-heading h2 { font-size: 20px }
+  .dialog-actions { margin-top: 17px; padding-top: 15px; gap: 8px }
+  .dialog-actions button:not(.icon-btn) { font-size: 13px; padding-inline: 13px }
+  .result { gap: 10px }
+  .result strong { font-size: 13px }
+  .results-caption { margin-top: 15px }
+  .existing { font-size: 11px }
+  .existing svg { display: none }
+  .edit-fields { grid-template-columns: 1.15fr 1.25fr 0.9fr; gap: 12px }
+  .art-picker { min-height: 132px; grid-row: span 2 }
+  .art-picker .blank-cover { padding: 4px 4px 30px; font-size: 11px }
+  .pick-overlay { font-size: 11px; gap: 4px; height: 30px }
+  .basic-fields { display: contents }
+  .basic-fields .span-all { grid-column: 2/-1 }
+  .editor-status { grid-column: 2/-1 }
+  .editor-status .menu { left: auto; right: 0; min-width: 165px }
+  .game-name { font-size: 16px }
+  .fixed-info { padding: 4px 6px; font-size: 12px }
+  .play-dates { gap: 6px }
+  .edit-dialog .play-dates input { font-size: 12px; padding-inline: 5px }
+  .tracking { gap: 10px; margin: 14px 0 }
+  .edit-dialog label { font-size: 12px }
+  .edit-dialog :is(input, textarea, select) { font-size: 14px; padding-left: 8px }
+  .tracking button { padding: 0 12px; min-width: 0 }
+  .tracking button span { display: none }
+}
+@media (max-width: 380px) {
+  dialog { --pad: 14px }
+  .dialog-actions button:not(.icon-btn) { font-size: 12px; padding-inline: 10px }
+  .edit-fields { gap: 8px }
+  .edit-dialog :is(input, textarea, select) { font-size: 13px }
+}

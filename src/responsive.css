@@ -1,0 +1,160 @@
+.site-header {
+  position: relative; isolation: isolate; background: linear-gradient(110deg, #162e47, #203b56 56%, #162a41) center 42% / cover;
+  border: 0;
+}
+.site-header::before, .site-header::after { content: ''; position: absolute; inset: 0; z-index: -1 }
+.site-header::before { background: linear-gradient(0deg,#060d1ae6 9%,transparent 66%) }
+.site-header::after { height: 68px; background: #101227bb }
+.header-inner { height: 68px }
+.brand { font-size: 22px }
+.header-art { position: absolute; inset: 0 0 49px; overflow: hidden; z-index: -2 }
+.profile-image { width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none }
+.profile-image[src$="/avatar.svg"] { image-rendering: pixelated }
+.primary.add { border-radius: 6px; height: 36px; font-size: 13px }
+.identity { display: flex; align-items: flex-end; gap: 24px; min-height: clamp(188px, 13vw, 260px) }
+.portrait { width: clamp(120px, 9.5vw, 160px); aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 5px 5px 0 0 }
+.identity h1 { font-size: 22px; font-family: inherit; letter-spacing: -.025em; font-weight: 710; margin-bottom: 23px; text-shadow: 0 2px 6px #000b; overflow-wrap: anywhere }
+.edit-profile { margin: 0 0 20px auto; color: white; font-size: 13px; white-space: nowrap; border-radius: 5px; background: #152234c9; border: 1px solid #ffffff25; padding: 9px 14px }
+.edit-profile:hover { background: #253b54 }
+.section-bar { background: #152131 }
+.section-bar nav { height: 49px; justify-content: center; gap: 54px }
+nav button { font-size: 14px; color: #96b1ce }
+nav button svg { width: 16px }
+main.frame { padding-top: 24px }
+.library-body { display: grid; grid-template-columns: 196px minmax(0,1fr); gap: 0 clamp(28px, 3vw, 46px); align-items: start; color: #afc8e0 }
+.toolbar { padding: 15px 0 0; display: flex; flex-direction: column; gap: 9px; min-width: 0 }
+.toolbar h2, .year-filter { margin-top: 13px; font: 520 13px/1.3 'Inter Variable',sans-serif; letter-spacing: 0; color: #8daac6 }
+.toolbar .search-field, .toolbar .control, .view-switch { border-color: transparent; border-radius: 5px }
+.toolbar .search-field { padding-inline: 10px; height: 40px; color: #a7bdd3 }
+.toolbar .search-field input::placeholder { color: #b7cde2 }
+.toolbar .search-field:focus-within { border-color: var(--accent) }
+.toolbar kbd { background: #203348; border: 0; color: #94aec7 }
+.toolbar .popup { margin: 0; min-width: 0 }
+.toolbar .control { width: 100%; padding: 0 11px; height: 36px; font-weight: 450; font-size: 13px }
+.toolbar .control svg:first-child { color: #91acc6 }
+.toolbar .control svg:last-child { margin-left: auto }
+.tabs { display: flex; flex-direction: column; gap: 3px; position: relative }
+.tab { justify-content: flex-start; color: #9eb9d4; font-weight: 450; font-size: 13.5px; min-height: 32px; border-radius: 4px; padding: 0 10px; gap: 10px; white-space: nowrap }
+.tab span { margin-left: auto; font-size: 12px; color: #829cb6 }
+.tab:hover { background: #ffffff06 }
+.tab[aria-pressed=true] { color: #d3eaff; background: var(--panel); font-weight: 580 }
+.tab[aria-pressed=true] span { color: var(--accent) }
+.tab .dot { width: 7px; height: 7px }
+.year-filter span { display: flex; justify-content: space-between }
+.year-filter strong { font-weight: 500; color: var(--accent) }
+.year-filter input { width: 100%; height: 6px; margin-block: 14px 5px; accent-color: var(--accent); cursor: pointer; background: #1c2b3d; appearance: none; border-radius: 10px }
+.year-filter input::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg) }
+.year-filter input:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px }
+.reset-filters { color: var(--accent); font-size: 13px; margin-top: 6px }
+.collection { position: relative; min-width: 0 }
+.view-switch { position: absolute; right: 0; top: 0; height: 36px; padding: 1px }
+.view-switch button { width: 33px; color: #9fbbd4 }
+.view-switch [aria-pressed=true] { background: none }
+.catalog-link { margin: 8px 120px 20px 0; font-size: 13px }
+.shelf { margin-bottom: 34px }
+.shelf h2 { display: flex; align-items: center; gap: 12px; min-height: 36px; margin: 0 0 14px 20px; font: 500 19px/1.25 'Inter Variable',sans-serif; color: #bbd4ed; letter-spacing: -.02em }
+.shelf h2 span { font-size: 13px; color: #819cb7 }
+.rows { background: var(--panel); padding: 0 0 5px; border-radius: 5px; box-shadow: 0 4px 16px #00000012 }
+.rows .game, .row-head {
+  display: grid; align-items: center;
+  grid-template-columns: 24px 44px minmax(0,1fr) 12% 16% 15% 34px 32px;
+  grid-template-areas: 'state art title score genre platform heart menu';
+  padding: 0 12px 0 0; text-align: center; font-size: 13.5px; color: #abc5de;
+}
+.row-head { min-height: 52px; font-size: 13px; font-weight: 600 }
+.row-head span:first-child, .rows .game-title { grid-area: title; text-align: left; padding: 0 15px }
+.row-head span:nth-child(2), .rows .list-score { grid-area: score }
+.row-head span:nth-child(3), .rows .list-genre { grid-area: genre }
+.row-head span:last-child, .rows .game-platform { grid-area: platform }
+.rows .game { min-height: 56px; transition: background .15s }
+.rows .game:hover, .rows .game:focus-within { background: #1d344b }
+.rows .poster { grid-area: art; height: 44px }
+.rows .art { border-radius: 4px }
+.rows .game-title { font-size: 14px; font-weight: 460; letter-spacing: 0; color: #c3d9ee }
+.rows .game-title:hover { color: var(--accent) }
+.rows .game-meta { display: contents; color: inherit; font-size: inherit; white-space: normal }
+.rows .game-platform::before { content: none }
+.rows .game-platform, .rows .list-genre { font-size: 13px; overflow-wrap: anywhere; padding-inline: 4px }
+.rows .status { grid-area: state }
+.rows .status-btn { width: 24px; height: 38px; font-size: 0; gap: 0 }
+.rows .status-btn:hover .dot { outline: 4px solid #ffffff20 }
+.rows .list-only.icon-btn { grid-area: heart }
+.rows .game-menu { grid-area: menu; justify-self: center }
+.rows .icon-btn:not(.loved) { color: #7893ac }
+.rows .icon-btn:hover { color: white }
+footer { grid-column: 2; margin-top: 10px }
+@media (max-width: 1200px) {
+  .frame { width: 93% }
+  .library-body { grid-template-columns: 182px minmax(0,1fr); column-gap: 24px }
+  .grid { grid-template-columns: repeat(4, minmax(0,1fr)) }
+}
+@media (max-width: 990px) {
+  .rows .game, .row-head { grid-template-columns: 22px 40px minmax(0,1fr) 86px 20% 30px 28px; grid-template-areas: 'state art title score platform heart menu'; padding-right: 6px }
+  .row-head span:nth-child(3), .rows .list-genre { display: none }
+  .rows .poster { height: 40px }
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .stat-panel { padding: 18px }
+}
+@media (max-width: 790px) {
+  .frame { width: calc(100% - 34px) }
+  .identity { min-height: 148px; gap: 16px }
+  .identity h1 { font-size: 19px; margin-bottom: 16px }
+  .portrait { width: 98px }
+  .edit-profile { margin-bottom: 14px }
+  .section-bar nav { gap: 28px }
+  .library-body { display: block }
+  .toolbar { padding: 0 0 22px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px }
+  .toolbar h2 { display: none }
+  .toolbar .search-field, .tabs, .year-filter { grid-column: 1/-1 }
+  .tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none }
+  .tab { gap: 7px }
+  .toolbar .control { padding: 0 8px; font-size: 12px; gap: 6px }
+  .year-filter { grid-row: 4; display: flex; align-items: center; gap: 18px; margin: 4px 0 }
+  .year-filter span { gap: 10px; white-space: nowrap }
+  .year-filter input { margin: 6px 0 }
+  .reset-filters { grid-column: 1/-1 }
+  .shelf h2 { margin: 0 0 10px 4px; font-size: 17px }
+  .stats { grid-template-columns: 1fr; gap: 13px }
+}
+@media (max-width: 570px) {
+  .site-header::after, .header-inner { height: 60px }
+  .profile .menu { max-height: 75vh }
+  .brand { font-size: 19px; gap: 6px }
+  .brand img { width: 32px }
+  .actions { gap: 12px }
+  .add.primary { height: 34px; padding: 0 10px; gap: 5px; font-size: 12px }
+  .separator, .avatar svg, nav button svg, .toolbar .control svg:first-child { display: none }
+  .avatar-thumbnail { width: 31px }
+  .header-art { bottom: 44px }
+  .identity { min-height: 125px; gap: 12px }
+  .portrait { width: 78px }
+  .identity h1 { font-size: 17px; margin-bottom: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+  .edit-profile { margin-bottom: 10px; padding: 8px; font-size: 12px; gap: 5px }
+  .section-bar nav { height: 44px; justify-content: space-evenly; gap: 0 }
+  nav button { font-size: 13px }
+  main.frame { padding-top: 16px }
+  .toolbar { gap: 9px 6px; grid-template-columns: 1fr 1fr 52px }
+  .toolbar .sort .control { justify-content: center }
+  .toolbar .sort .control svg:first-child { display: block }
+  .toolbar .sort .control span { display: none }
+  .rows .game, .row-head { grid-template-columns: 19px 36px minmax(0,1fr) 42px 28px 26px; grid-template-areas:'state art title score heart menu' 'state art platform score heart menu'; padding: 5px 4px 5px 0 }
+  .row-head { min-height: 36px; font-size: 12px }
+  .row-head span:last-child { display: none }
+  .row-head span:nth-child(2) { font-size: 0 }
+  .row-head span:nth-child(2)::after { content: 'Nota'; font-size: 12px }
+  .rows .poster { height: 38px }
+  .rows .game-title, .row-head span:first-child { padding: 0 8px; font-size: 13px }
+  .rows .game-title { align-self: end; line-height: 20px }
+  .rows .game-platform { align-self: start; text-align: left; font-size: 11px; padding: 0 8px; color: #8ca9c6; white-space: nowrap }
+  .rows .status-btn { width: 19px }
+  .rows .icon-btn { width: 26px }
+  .rows .icon-btn svg { width: 16px }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 13px }
+  .grid .game-title { font-size: 14px }
+  .grid .poster { margin-bottom: 7px }
+  .grid .game-meta { font-size: 11.5px; gap: 5px }
+  .heart { bottom: 8px; right: 8px; width: 27px; height: 26px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; animation: none !important }
+}
