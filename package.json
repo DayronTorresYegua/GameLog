@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite",
-    "build:pages": "vite build --mode pages --base ./ --outDir dist-pages",
+    "build:vercel": "vite build --mode vercel --outDir dist-vercel",
     "build": "vite build",
     "preview": "vite preview",
     "start": "vite preview --host 127.0.0.1 --port 5173 --strictPort",
@@ -14,6 +14,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "@supabase/supabase-js": "2.121.0",
     "lucide-react": "^1.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

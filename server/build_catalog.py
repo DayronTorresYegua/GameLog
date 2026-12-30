@@ -1,11 +1,17 @@
 """Run from project root with Python 3 to rebuild the local LaunchBox search index."""
-import gzip, json, unicodedata, urllib.request, zipfile
+import gzip, json, unicodedata, subprocess, zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
 archive = Path('.metadata.zip')
 if not archive.exists():
-    urllib.request.urlretrieve('https://gamesdb.launchbox-app.com/Metadata.zip', archive)
+    download = archive.with_suffix('.partial')
+    subprocess.run(['curl', '--fail', '--location', '--silent', '--show-error', '--retry', '3',
+                    '--max-time', '480', '--output', download,
+                    'https://gamesdb.launchbox-app.com/Metadata.zip'], check=True)
+    with zipfile.ZipFile(download) as package:
+        package.getinfo('Metadata.xml')
+    download.replace(archive)
 
 genres = dict(zip(
     'Role-Playing|Platform|Racing|Fighting|Puzzle|Horror|Stealth|Shooter|Strategy|Sports|Music|Visual Novel|Sandbox|Adventure|Action'.split('|'),
@@ -63,7 +69,14 @@ for rec in sorted(records.values(), key=lambda r:-r[7]):
         if existing[3]=='Otro': existing[3] = rec[3]
 for rec in merged.values():
     rec[6] = list(dict.fromkeys(rec[6]))
-with gzip.open('server/catalog.json.gz','wt', encoding='utf8', compresslevel=5) as f:
-    json.dump(list(merged.values()),f,ensure_ascii=False,separators=(',',':'))
+if len(merged) < 130000 or sum(bool(r[5]) for r in merged.values()) < 70000:
+    raise ValueError('Catálogo incompleto. Se conserva la versión anterior.')
+output = Path('server/catalog.json.gz')
+temporary = output.with_suffix('.partial')
+payload = json.dumps(list(merged.values()),ensure_ascii=False,separators=(',',':')).encode('utf-8')
+# Avoid commits caused only by a gzip timestamp or compression differences.
+if not output.exists() or gzip.decompress(output.read_bytes()) != payload:
+    temporary.write_bytes(gzip.compress(payload, compresslevel=5, mtime=0))
+    temporary.replace(output)
 print(len(records), len(merged), sum(bool(r[5]) for r in merged.values()))
 Path('src/systems.js').write_text('export const systems = ' + json.dumps(sorted({r[4] for r in records.values()})) + '\n')

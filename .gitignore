@@ -11,3 +11,7 @@ dist-pages/
 *.log
 .DS_Store
 Thumbs.db
+*.partial
+GameLog-????-??-??.json
+.vercel/
+dist-vercel/

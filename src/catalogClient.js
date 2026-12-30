@@ -2,7 +2,7 @@ let worker
 let sequence = 0
 
 export async function catalogRequest(kind, params, signal) {
-  if (import.meta.env.MODE !== 'pages') {
+  if (import.meta.env.MODE !== 'vercel') {
     const response = await fetch('/api/' + kind + '?' + new URLSearchParams(params), { signal })
     if (!response.ok) throw new Error()
     return response.json()

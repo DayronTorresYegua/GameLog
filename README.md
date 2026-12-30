@@ -2,7 +2,7 @@
 
 GameLog es una biblioteca personal de videojuegos en español. Guarda los títulos que quieres jugar, lleva el seguimiento de tus partidas y consulta cuándo terminaste cada juego.
 
-**[Abrir GameLog](https://dayrontorresyegua.github.io/GameLog/)** · [Guía de uso](guide.md) · [Desarrollo y catálogo](development.md)
+[Guía de uso](guide.md) · [Desarrollo y catálogo](development.md) · [Cuentas](supabase.md)
 
 ## Empieza tu colección
 
@@ -12,9 +12,10 @@ Puedes guardar fechas, notas y puntuaciones, marcar favoritos y consultar tus es
 
 ## Tus datos
 
-La biblioteca se guarda en el navegador, sin cuenta ni sincronización en la nube. Antes de cambiar de dispositivo o borrar los datos del sitio, [exporta una copia de tus juegos](guide.md#trasladar-la-biblioteca-o-hacer-una-copia).
+Puedes usar GameLog sin cuenta y guardar los juegos en este navegador. Con una cuenta, tu biblioteca y tu perfil se sincronizan entre dispositivos. [Consulta cómo copiar tu biblioteca local](guide.md#cuentas-y-sincronización) antes de usarla en otro equipo.
 
 ## Documentación
 
 - [Guía de uso](guide.md) — Organizar juegos, editar el perfil y restaurar copias.
 - [Desarrollo](development.md) — Preparar el entorno, actualizar el catálogo y ejecutar pruebas.
+- [Cuentas y Supabase](supabase.md) — Configuración del acceso y privacidad de los datos.

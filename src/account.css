@@ -1,0 +1,13 @@
+dialog.account { width: min(94vw, 414px) }
+.account form { display: grid; gap: 16px }
+.account p, .sync-banner { font-size: 14px; color: var(--soft); line-height: 1.55 }
+.account-links { display: flex; align-items: center; gap: 12px; font-size: 13px }
+.account-links { margin-top: 20px; justify-content: space-between; flex-wrap: wrap }
+.account-links button, .sync-banner button { color: var(--accent); font-weight: 600 }
+.account-links button:hover, .sync-banner button:hover { text-decoration: underline }
+.sync-banner { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #162332; border-radius: 8px; margin-bottom: 20px; flex-wrap: wrap }
+.sync-banner button { margin-left: auto }
+.menu-heading span { overflow-wrap: anywhere; max-width: 220px }
+.account form button { width: 100%; justify-content: center }
+.account .form-error { margin-top: 0 }
+.loading-save { position: fixed; bottom: 20px; right: 20px; color: var(--soft); background: #162332; border-radius: 6px; padding: 10px 14px; z-index: 20 }

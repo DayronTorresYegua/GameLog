@@ -1,6 +1,6 @@
 # Guía de GameLog
 
-[Volver al inicio](README.md) · [Abrir GameLog](https://dayrontorresyegua.github.io/GameLog/)
+[Volver al inicio](README.md)
 
 ## Añadir tu primer juego
 
@@ -23,9 +23,22 @@ El catálogo proporciona título, año y género. Puedes elegir plataforma cuand
 
 En **Editar perfil** puedes cambiar el nombre, la foto y el fondo. Arrastra cada imagen o usa las flechas del teclado para encuadrarla. Ajusta el zoom y pulsa **Guardar cambios**.
 
+## Cuentas y sincronización
+
+1. Abre el menú del avatar y elige **Iniciar sesión**. Si es tu primera vez, pulsa **Crear cuenta**.
+2. Si recibes un enlace de confirmación, ábrelo en el mismo navegador donde empezaste. Para restablecer la contraseña, usa **Olvidé mi contraseña**.
+3. En una cuenta nueva, pulsa **Copiar a mi cuenta** antes de añadir juegos o editar el perfil. Revisa el correo de destino y confirma. Se copian la biblioteca local y el perfil sin borrar los originales. Si tu cuenta ya contiene datos, puedes utilizar una copia JSON para reemplazar los juegos.
+4. Inicia sesión con la misma cuenta en el otro dispositivo. Se sincronizan los juegos, sus estados, fechas, notas, puntuaciones, favoritos, el nombre, las imágenes y sus encuadres.
+
+Los cambios en la cuenta requieren conexión. GameLog consulta las novedades al volver a la pestaña y cada 30 segundos mientras esté visible y sin ningún editor abierto. Si dos dispositivos guardan a la vez, se conserva el primer cambio. Cierra la ficha, revisa la versión actual y vuelve a aplicar el tuyo.
+
+**Cerrar sesión** vuelve a la biblioteca local de ese navegador. En un equipo compartido, recuerda que los datos guardados sin cuenta seguirán disponibles.
+
 ## Trasladar la biblioteca o hacer una copia
 
-El navegador guarda los datos en IndexedDB. Cada navegador, dispositivo y origen web tiene su propio almacenamiento. Las actualizaciones de la web conservan los datos en la misma dirección. Si borras los datos del sitio, puedes perder la colección.
+Si cambias de dominio, exporta la biblioteca local desde la dirección antigua antes de importarla en la nueva. Si ya guardaste tu biblioteca en la nube, inicia sesión con la misma cuenta en el nuevo dominio.
+
+Sin cuenta, el navegador guarda los datos en IndexedDB. Cada navegador, dispositivo y origen web tiene su propio almacenamiento. Las actualizaciones de la web conservan los datos en la misma dirección. Si borras los datos del sitio, puedes perder la colección.
 
 1. Abre el menú del avatar y pulsa **Exportar biblioteca**. Guarda el archivo JSON.
 2. En el navegador de destino, abre el menú del avatar y elige **Importar copia**.

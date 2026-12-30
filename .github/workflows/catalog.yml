@@ -1,0 +1,50 @@
+name: Actualizar catálogo de GameLog
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: launchbox-catalog
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Descargar e indexar LaunchBox
+        run: python server/build_catalog.py
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:vercel
+      - name: Guardar solo si hay novedades
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- server/catalog.json.gz src/systems.js
+          if git diff --cached --quiet; then
+            echo "Catálogo sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar catálogo de LaunchBox"
+          gh auth setup-git
+          git push origin HEAD:main

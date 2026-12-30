@@ -45,7 +45,7 @@ export function useCatalog(query, { browse = false, platform = '', genre = '', y
   useEffect(() => {
     setSteam([])
     setError('')
-    if (import.meta.env.MODE === 'pages') return
+    if (import.meta.env.MODE === 'vercel') return
     setBusy(term.length >= 2)
     if (term.length < 2) return
     const controller = new AbortController()

@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { CircleCheck, CircleAlert, X } from 'lucide-react'
-import { libraryTransaction, LibraryConflict, profileTransaction } from './storage.js'
+import { LibraryConflict } from './storage.js'
+import { Session, AccountDialog, AccountButton } from './Account.jsx'
+import { useLibrary } from './useLibrary.js'
 import { exportLibrary, filterAndSort, parseBackup } from './library.js'
 import { Collection, Empty, Header, Tools } from './Library.jsx'
 import { Confirm, GameEditor, GameSearch, ProfileEditor } from './Dialogs.jsx'
@@ -10,25 +12,18 @@ import Explore from './Explore.jsx'
 const defaults = { status: '', query: '', platform: '', genre: '', year: '', sort: 'recent' }
 
 export default function App() {
-  const [games, setGames] = useState(null)
-  const [profile, setProfile] = useState({})
+  return <Session>{user => <Library key={user?.id || 'guest'} user={user}/>}</Session>
+}
+
+function Library({ user }) {
   const [page, setPage] = useState('library')
   const [view, setView] = useState(() => localStorage.getItem('gamelog:layout') === 'grid' ? 'grid' : 'list')
   const [filters, setFilters] = useState(defaults)
   const [dialog, setDialog] = useState(null)
   const [notice, setNotice] = useState(null)
-  const [loadError, setLoadError] = useState(false)
   const importInput = useRef(null)
-
-  useEffect(() => {
-    const load = () => {
-      libraryTransaction().then(setGames).catch(() => setLoadError(true))
-      profileTransaction().then(setProfile).catch(() => setNotice({ error: true, message: 'No se pudo leer el perfil.' }))
-    }
-    load()
-    window.addEventListener('focus', load)
-    return () => window.removeEventListener('focus', load)
-  }, [])
+  const { games, profile, changeGames, changeProfile, loadError, reload, saving, copy, copyLocal } =
+    useLibrary(user, !!dialog)
 
   useEffect(() => {
     if (!notice) return
@@ -53,8 +48,7 @@ export default function App() {
   function close() { setDialog(null) }
   function editProfile() { setDialog({ kind: 'profile' }) }
   async function saveProfile(data) {
-    await profileTransaction(data)
-    setProfile(data)
+    await changeProfile(data)
     close()
     setNotice({ message: 'Perfil actualizado' })
   }
@@ -64,16 +58,18 @@ export default function App() {
 
   async function commit(change, message, reset = false) {
     try {
-      const current = await libraryTransaction(change)
-      setGames(current)
+      if (change === 'copy') await copyLocal()
+      else await changeGames(change)
       close()
       if (reset) navigate('library')
       setNotice({ message })
     } catch (reason) {
       const error = reason instanceof LibraryConflict
-        ? 'Este juego ha cambiado en otra pestaña. Vuelve a abrir la ficha para ver los últimos cambios.'
-        : 'No se pudo guardar. Comprueba el espacio disponible en el navegador.'
-      if (reason instanceof LibraryConflict) libraryTransaction().then(setGames)
+        ? user ? 'Tu biblioteca cambió en otro dispositivo. Cierra esta ventana para actualizarla.'
+          : 'Este juego ha cambiado en otra pestaña. Vuelve a abrir la ficha para ver los últimos cambios.'
+        : user ? 'No se pudo guardar en la nube. Comprueba tu conexión e inténtalo otra vez.'
+          : 'No se pudo guardar. Comprueba el espacio disponible en el navegador.'
+      if (user && !dialog && reason instanceof LibraryConflict) reload()
       if (dialog) setDialog({ ...dialog, error })
       else setNotice({ message: error, error: true })
     }
@@ -108,7 +104,8 @@ export default function App() {
 
   if (loadError && !games) return <div className="empty">
     <CircleAlert/><h2>No se pudo abrir la biblioteca</h2>
-    <p>Permite guardar datos en el navegador e inténtalo de nuevo.</p>
+    <p>{user ? 'Comprueba la conexión y la configuración de Supabase.' : 'Permite guardar datos en el navegador e inténtalo de nuevo.'}</p>
+    {user && <AccountButton user={user}/>}
     <button className="secondary" onClick={() => window.location.reload()}>Volver a intentar</button>
   </div>
   if (!games) return <div className="loading" role="status">Abriendo biblioteca…</div>
@@ -117,6 +114,13 @@ export default function App() {
   const source = favorites ? games.filter(g => g.favorite) : games
   const shown = filterAndSort(source, filters)
   const confirmations = {
+    copy: {
+      title: 'Copiar a mi cuenta',
+      text: 'Se copiarán tu perfil local y ' + (copy?.games.length || 0) + ' juegos a ' + user?.email +
+        '. Los datos originales se conservarán en este navegador.',
+      button: 'Copiar a mi cuenta', danger: false,
+      act: () => commit('copy', 'Biblioteca y perfil copiados', true),
+    },
     delete: {
       title: 'Quitar juego', button: 'Quitar juego',
       text: '¿Quieres quitar «' + dialog?.game?.title + '» de tu biblioteca? También se borrarán las fechas, la puntuación y las notas de este juego.',
@@ -130,10 +134,18 @@ export default function App() {
   }
 
   return <>
-    <Header profile={profile} editProfile={editProfile} page={page} navigate={navigate} add={add} backup={() => exportLibrary(games)}
+    <Header user={user} login={() => setDialog({ kind: 'login' })} profile={profile} editProfile={editProfile} page={page} navigate={navigate} add={add} backup={() => exportLibrary(games)}
       restore={() => importInput.current.click()}/>
     <input type="file" accept=".json,application/json" hidden ref={importInput} onChange={restore}/>
     <main className="frame">
+      {loadError && <div className="sync-banner" role="alert">
+        No se pudieron actualizar los datos. <button onClick={reload}>Reintentar</button>
+      </div>}
+      {copy && <div className="sync-banner">
+        Hay datos de GameLog guardados en este navegador.
+        <button onClick={() => setDialog({ kind: 'copy' })}>Copiar a mi cuenta</button>
+      </div>}
+      {saving && <div className="loading-save" role="status">Guardando…</div>}
       {page === 'explore' ? <Explore games={games} edit={edit}
         select={game => setDialog({ kind: 'new', game, exploring: true })}/>
         : page === 'stats' ? <Statistics games={games} edit={edit} add={add}/> : <div className="library-body">
@@ -148,7 +160,8 @@ export default function App() {
         </Collection>
       </div>}
     </main>
-    {dialog?.kind === 'profile' && <ProfileEditor profile={profile} close={close} save={saveProfile}/>}
+    {dialog?.kind === 'login' && <AccountDialog close={close}/>}
+    {dialog?.kind === 'profile' && <ProfileEditor remote={!!user} profile={profile} close={close} save={saveProfile}/>}
     {dialog?.kind === 'search' &&
       <GameSearch games={games} initial={dialog.query} close={close} edit={edit}
         select={(game, query) => setDialog({ kind: 'new', game, query })}/>}

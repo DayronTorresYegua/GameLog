@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-pages
+dist-vercel
+.test-results
+.metadata.zip
+.env*
+*.partial
+*.log
+GameLog-????-??-??.json
+.venv
+__pycache__

@@ -1,3 +1,4 @@
+import { LibraryConflict } from './storage.js'
 import { catalogRequest } from './catalogClient.js'
 import { useState, useEffect, useRef } from 'react'
 import { Check, Heart, ImagePlus, LoaderCircle, Plus, Search, SquarePen, Trash2, X } from 'lucide-react'
@@ -72,7 +73,7 @@ function readCover(file) {
   })
 }
 
-export function ProfileEditor({ profile, close, save }) {
+export function ProfileEditor({ remote, profile, close, save }) {
   const [draft, setDraft] = useState({ avatar: '', background: '', name: '', ...profile })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -103,7 +104,12 @@ export function ProfileEditor({ profile, close, save }) {
     if (busy) return
     setBusy(true)
     try { await save({ ...draft, name: draft.name.trim() }) }
-    catch { setError('No se pudo guardar el perfil. Comprueba el espacio disponible.'); setBusy(false) }
+    catch (reason) {
+      setError(reason instanceof LibraryConflict ? 'Cierra y abre el perfil para acceder a la versión más reciente.'
+        : remote ? 'No se pudo guardar el perfil en la nube. Comprueba la conexión.'
+          : 'No se pudo guardar el perfil. Comprueba el espacio disponible.')
+      setBusy(false)
+    }
   }
   return <Dialog title="Editar perfil" className="edit-dialog profile-editor" close={close}>
     <form onSubmit={submit}>
@@ -276,13 +282,13 @@ export function GameEditor({ initial, games, close, save, error, isNew, addFavor
   </Dialog>
 }
 
-export function Confirm({ title, text, button, close, act, error }) {
+export function Confirm({ title, text, button, close, act, error, danger = true }) {
   return <Dialog title={title} close={close} className="confirm">
     <p>{text}</p>
     {error && <p className="form-error" role="alert">{error}</p>}
     <div className="dialog-actions">
       <button type="button" className="secondary" onClick={close} data-initial-focus>Cancelar</button>
-      <button type="button" className="primary danger" onClick={act}>{button}</button>
+      <button type="button" className={danger ? 'primary danger' : 'primary'} onClick={act}>{button}</button>
     </div>
   </Dialog>
 }

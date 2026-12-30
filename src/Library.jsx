@@ -1,3 +1,4 @@
+import { AccountButton } from './Account.jsx'
 import { useEffect, useRef } from 'react'
 import { Compass } from 'lucide-react'
 import {
@@ -16,7 +17,7 @@ const pages = {
   stats: { name: 'Estadísticas', title: 'Estadísticas', icon: ChartNoAxesColumn },
 }
 
-export function Header({ profile, editProfile, page, navigate, add, backup, restore }) {
+export function Header({ user, login, profile, editProfile, page, navigate, add, backup, restore }) {
   return <header className="site-header">
     <div className="header-art">
       {profile.background && <ProfileImage src={profile.background} crop={profile.backgroundCrop}/>}
@@ -30,7 +31,8 @@ export function Header({ profile, editProfile, page, navigate, add, backup, rest
         <div className="separator"/>
         <Popup label="Opciones de biblioteca" className="profile" align="right" buttonClass="avatar"
           trigger={<><span className="avatar-thumbnail"><ProfileImage src={profile.avatar || './avatar.svg'} crop={profile.avatarCrop}/></span><ChevronDown size={16}/></>}>
-          <div className="menu-heading"><strong>{profile.name || 'Mi perfil'}</strong><span>Perfil local de este navegador</span></div>
+          <div className="menu-heading"><strong>{profile.name || 'Mi perfil'}</strong><span>{user ? user.email : 'Perfil local de este navegador'}</span></div>
+          <AccountButton user={user} login={login}/>
           <button onClick={editProfile}><UserRoundPen/>Editar perfil</button>
           <hr/>
           <button onClick={backup}><Download/>Exportar biblioteca</button>
