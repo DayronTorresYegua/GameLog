@@ -61,7 +61,6 @@ export default function App() {
   function add() { setDialog({ kind: 'search', query: filters.query.trim().slice(0, 120) }) }
   function edit(game) { setDialog({ kind: 'edit', game }) }
   function remove(game) { setDialog({ kind: 'delete', game, fromEditor: dialog?.kind === 'edit' }) }
-  function clear() { setDialog({ kind: 'clear' }) }
 
   async function commit(change, message, reset = false) {
     try {
@@ -81,7 +80,7 @@ export default function App() {
   }
 
   function update(game, data) {
-    const saved = { ...game, ...data, updated: Date.now(), example: false }
+    const saved = { ...game, ...data, updated: Date.now() }
     const message = 'favorite' in data
       ? (data.favorite ? 'Añadido a favoritos' : 'Quitado de favoritos')
       : 'Estado actualizado'
@@ -90,7 +89,7 @@ export default function App() {
 
   function save(game) {
     const isNew = dialog.kind === 'new'
-    const saved = { ...game, updated: Date.now(), example: false }
+    const saved = { ...game, updated: Date.now() }
     const change = { put: [saved], previous: isNew ? undefined : dialog.game }
     commit(change, isNew ? 'Juego añadido a tu biblioteca' : 'Cambios guardados', isNew && page !== 'explore')
   }
@@ -117,17 +116,11 @@ export default function App() {
   const favorites = page === 'favorites'
   const source = favorites ? games.filter(g => g.favorite) : games
   const shown = filterAndSort(source, filters)
-  const examples = games.filter(g => g.example)
   const confirmations = {
     delete: {
       title: 'Quitar juego', button: 'Quitar juego',
       text: '¿Quieres quitar «' + dialog?.game?.title + '» de tu biblioteca? También se borrarán las fechas, la puntuación y las notas de este juego.',
       act: () => commit({ remove: [dialog.game] }, 'Juego eliminado de tu biblioteca'),
-    },
-    clear: {
-      title: 'Quitar juegos de ejemplo', button: 'Quitar ejemplos',
-      text: 'Se eliminarán los juegos de ejemplo que todavía no has modificado (' + examples.length + '). Se conservarán los que hayas añadido o editado.',
-      act: () => commit({ remove: examples }, 'Juegos de ejemplo eliminados', true),
     },
     import: {
       title: 'Importar biblioteca', button: 'Reemplazar biblioteca',
@@ -138,7 +131,7 @@ export default function App() {
 
   return <>
     <Header profile={profile} editProfile={editProfile} page={page} navigate={navigate} add={add} backup={() => exportLibrary(games)}
-      restore={() => importInput.current.click()} clear={examples.length ? clear : null}/>
+      restore={() => importInput.current.click()}/>
     <input type="file" accept=".json,application/json" hidden ref={importInput} onChange={restore}/>
     <main className="frame">
       {page === 'explore' ? <Explore games={games} edit={edit}
@@ -153,10 +146,6 @@ export default function App() {
         {!shown.length && <Empty filtered={!!source.length} favorites={favorites} add={add}
           reset={() => source.length ? setFilters(defaults) : navigate('library')}/>}
         </Collection>
-        {examples.length > 0 && !favorites && <footer>
-          <span>Esta biblioteca incluye juegos de ejemplo.</span>
-          <button onClick={clear}>Quitar ejemplos</button>
-        </footer>}
       </div>}
     </main>
     {dialog?.kind === 'profile' && <ProfileEditor profile={profile} close={close} save={saveProfile}/>}

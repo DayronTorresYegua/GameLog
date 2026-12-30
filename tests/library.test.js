@@ -4,7 +4,8 @@ import { existsSync } from 'node:fs'
 import { catalog } from '../src/catalog.js'
 import { getPlatforms, searchCatalog } from '../server/catalog.js'
 import { validDates } from '../src/library.js'
-import { createExamples, filterAndSort, matchesTitle, parseBackup } from '../src/library.js'
+import { createExamples } from './fixtures.js'
+import { filterAndSort, matchesTitle, parseBackup } from '../src/library.js'
 
 const examples = createExamples()
 const backup = games => JSON.stringify({ version: 1, games })
@@ -60,6 +61,7 @@ test('backup round trip and invalid data checks', () => {
   assert.deepEqual(parseBackup(backup(examples)), examples)
   assert.deepEqual(parseBackup(backup([])), [])
   const game = examples[0]
+  assert.deepEqual(parseBackup(backup([{ ...game, example: true }, examples[1]])), [examples[1]])
   for (const change of [{hours: -1}, {hours: 0.04}, {year: 2000.5}, {status: 'invalid'},
     {score: 10.1}, {platform: ''}, {example: 'false'}, {cover: 'https://example.com/image.jpg'}]) {
     assert.throws(() => parseBackup(backup([{ ...game, ...change }])))

@@ -1,5 +1,3 @@
-import { createExamples } from './library.js'
-
 let database
 
 // Keep personalization independent of library imports and existing database versions.
@@ -24,10 +22,22 @@ function openLibrary() {
     database = new Promise((resolve, reject) => {
       const request = indexedDB.open('gamelog', 1)
       request.onupgradeneeded = () => {
-        const games = request.result.createObjectStore('games', { keyPath: 'id' })
-        createExamples().forEach(game => games.add(game))
+        request.result.createObjectStore('games', { keyPath: 'id' })
       }
-      request.onsuccess = () => resolve(request.result)
+      request.onsuccess = () => {
+        const db = request.result
+        // Older versions cleared this flag whenever a user edited a starter game.
+        const tx = db.transaction('games', 'readwrite')
+        const cursor = tx.objectStore('games').openCursor()
+        cursor.onsuccess = () => {
+          const row = cursor.result
+          if (!row) return
+          if (row.value.example === true) row.delete()
+          row.continue()
+        }
+        tx.oncomplete = () => resolve(db)
+        tx.onabort = () => reject(tx.error)
+      }
       request.onerror = () => reject(request.error)
     })
   }

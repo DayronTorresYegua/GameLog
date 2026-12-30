@@ -176,9 +176,6 @@ kbd { border: 1px solid #38383f; border-radius: 4px; background: #212126; paddin
 .empty > svg { color: var(--accent); margin: 0 auto 15px }
 .empty h2 { color: #f6f6f9; margin-bottom: 9px }
 .empty .secondary { margin-top: 22px }
-footer { margin-top: 44px; padding-top: 23px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap }
-footer button { color: var(--accent) }
-footer button:hover { text-decoration: underline }
 .stats { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 20px }
 .stat-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px }
 .stat-panel h2 { font-size: 19px; gap: 10px; margin-bottom: 20px }

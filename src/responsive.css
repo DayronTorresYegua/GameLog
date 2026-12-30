@@ -82,7 +82,6 @@ main.frame { padding-top: 24px }
 .rows .game-menu { grid-area: menu; justify-self: center }
 .rows .icon-btn:not(.loved) { color: #7893ac }
 .rows .icon-btn:hover { color: white }
-footer { grid-column: 2; margin-top: 10px }
 @media (max-width: 1200px) {
   .frame { width: 93% }
   .library-body { grid-template-columns: 182px minmax(0,1fr); column-gap: 24px }

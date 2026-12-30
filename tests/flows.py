@@ -1,11 +1,34 @@
 """Run with Playwright for Python and a local GameLog server. Uses only isolated browser data."""
 from pathlib import Path
 import os
+import json
+import subprocess
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get('GAMELOG_URL', 'http://127.0.0.1:5173/')
 OUT = Path('.test-results')
 OUT.mkdir(exist_ok=True)
+
+
+def load_library(page):
+    page.goto(BASE, wait_until='networkidle')
+    expect(page.get_by_text('Tu biblioteca está vacía')).to_be_visible()
+    games = json.loads(subprocess.check_output([
+        'node', '--input-type=module', '-e',
+        "import { createExamples } from './tests/fixtures.js'; console.log(JSON.stringify(createExamples()))"
+    ]))
+    games.append(dict(games[0], id='old', title='Old', example=True))
+    games[0]['example'] = False
+    page.evaluate("""games => new Promise((resolve,reject) => {
+        const req = indexedDB.open('gamelog')
+        req.onsuccess = () => {
+            const tx = req.result.transaction('games','readwrite')
+            games.forEach(game => tx.objectStore('games').put(game))
+            tx.oncomplete = () => { req.result.close(); resolve() }
+            tx.onabort = () => reject(tx.error)
+        }
+    })""", games)
+    page.reload(wait_until='networkidle')
 
 
 def check_app(browser, width, height):
@@ -14,7 +37,7 @@ def check_app(browser, width, height):
     page.set_default_timeout(6000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.goto(BASE, wait_until='networkidle')
+    load_library(page)
     def snap(name):
         page.wait_for_timeout(225)
         page.screenshot(path=OUT / f'{width}-{name}.png')
@@ -114,10 +137,7 @@ def check_app(browser, width, height):
     dates.last.fill('2023-08-09')
     field('Puntuación').fill('8.7')
     save()
-    click('Opciones de biblioteca')
-    click('Quitar juegos de ejemplo')
-    page.get_by_role('dialog').get_by_role('button', name='Quitar ejemplos').click()
-    ensure_count(2)
+    ensure_count(25)
     click('Añadir juego')
     field('Buscar juego').fill('Mi propio juego')
     click('Añadir manualmente')
@@ -127,7 +147,7 @@ def check_app(browser, width, height):
     page.locator('dialog input[type=file]').set_input_files('public/covers/620.jpg')
     expect(page.locator('dialog img.cover')).to_have_count(1)
     save()
-    ensure_count(3)
+    ensure_count(26)
     click('Opciones de biblioteca')
     with page.expect_download() as downloaded:
         click('Exportar biblioteca')
@@ -136,15 +156,15 @@ def check_app(browser, width, height):
     click('Opciones de Mi propio juego')
     click('Quitar de la biblioteca')
     click('Quitar juego')
-    ensure_count(2)
+    ensure_count(25)
     click('Opciones de biblioteca')
     with page.expect_file_chooser() as picker:
         click('Importar copia')
     picker.value.set_files(file)
     click('Reemplazar biblioteca')
-    ensure_count(3)
+    ensure_count(26)
     page.reload(wait_until='networkidle')
-    ensure_count(3)
+    ensure_count(26)
     snap('restored')
     click('Editar Elden Ring')
     expect(field('Plataforma')).to_have_value('PS5')
@@ -158,8 +178,9 @@ def check_app(browser, width, height):
 def check_conflict(browser):
     context = browser.new_context()
     page1, page2 = context.new_page(), context.new_page()
+    load_library(page1)
+    page2.goto(BASE, wait_until='networkidle')
     for page in [page1, page2]:
-        page.goto(BASE, wait_until='networkidle')
         page.get_by_role('button',name='Editar Elden Ring').click()
     for page, note in [(page2, 'nueva'), (page1, 'antigua')]:
         page.get_by_label('Notas').fill(note)

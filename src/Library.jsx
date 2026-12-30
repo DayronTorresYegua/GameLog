@@ -16,7 +16,7 @@ const pages = {
   stats: { name: 'Estadísticas', title: 'Estadísticas', icon: ChartNoAxesColumn },
 }
 
-export function Header({ profile, editProfile, page, navigate, add, backup, restore, clear }) {
+export function Header({ profile, editProfile, page, navigate, add, backup, restore }) {
   return <header className="site-header">
     <div className="header-art">
       {profile.background && <ProfileImage src={profile.background} crop={profile.backgroundCrop}/>}
@@ -35,7 +35,6 @@ export function Header({ profile, editProfile, page, navigate, add, backup, rest
           <hr/>
           <button onClick={backup}><Download/>Exportar biblioteca</button>
           <button onClick={restore}><Upload/>Importar copia</button>
-          {clear && <><hr/><button onClick={clear}><Trash2/>Quitar juegos de ejemplo</button></>}
         </Popup>
       </div>
     </div>
@@ -198,7 +197,7 @@ export function Empty({ filtered, favorites, reset, add }) {
     <h2>{filtered ? 'No hay coincidencias' : favorites ? 'Aún no tienes favoritos' : 'Tu biblioteca está vacía'}</h2>
     <p>{filtered ? 'Prueba con otro título o cambia los filtros.' : favorites ? 'Pulsa el corazón de un juego para verlo aquí.' : 'Añade tu primer juego para empezar a organizar tu lista.'}</p>
     <button className="secondary" onClick={filtered || favorites ? reset : add}>
-      {filtered ? 'Limpiar filtros' : favorites ? 'Ver biblioteca' : 'Añadir juego'}
+      {filtered ? 'Limpiar filtros' : favorites ? 'Ver biblioteca' : 'Añadir mi primer juego'}
     </button>
   </div>
 }
