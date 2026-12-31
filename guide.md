@@ -26,10 +26,13 @@ Desde la cabecera, abre **Añadir juego → Añadir manualmente**. Revisa el tí
 | Color | Estado |
 | --- | --- |
 | Verde | Jugando |
+| Cian | Jugado |
 | Azul | Completado |
 | Morado | Por jugar |
 | Amarillo | En pausa |
 | Rojo | Abandonado |
+
+Usa **Jugado** cuando ya hayas disfrutado de un juego y quieras dejarlo ahí, aunque no tenga un final definido. Por ejemplo, puedes marcar así Minecraft después de terminar tu construcción y volver a **Jugando** cuando empieces otro proyecto. La fecha de fin es opcional.
 
 - **Buscar y filtrar.** En **Biblioteca** y **Favoritos**, pulsa `/` para ir al buscador y `Esc` para vaciarlo. Combina estado, plataforma y género. Si hay juegos con año conocido, aparece el filtro **Año de salida**.
 - **Ordenar y cambiar de vista.** Ordena por última actividad, título, puntuación o año de salida. La vista de lista o cuadrícula se recuerda en ese navegador.

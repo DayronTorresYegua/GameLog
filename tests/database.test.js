@@ -27,7 +27,7 @@ test('Postgres validates snapshots, retains legacy rows and isolates libraries a
   await db.exec(`set role authenticated; set test.uid = '${one}'`)
   const read = async table => (await db.query('select * from ' + table)).rows
   assert.deepEqual((await read('gamelog_libraries'))[0].games, [{}])
-  const game = { ...createExamples()[0], startDate: '2024-02-29', endDate: '2024-03-01',
+  const game = { ...createExamples()[0], status: 'played', startDate: '2024-02-29', endDate: '2024-03-01',
     cover: 'data:image/jpeg;base64,' + readFileSync('public/covers/620.jpg').toString('base64') }
   const { row, added } = await separateImages({ games: [game], profile: {
     name: 'Usuario', avatar: game.cover, avatarCrop: { x: 0, y: 1, zoom: 2 } } })

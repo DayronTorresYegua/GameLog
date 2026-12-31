@@ -25,6 +25,9 @@ En un proyecto nuevo, ejecuta las migraciones una sola vez y en este orden.
 
 1. [Bibliotecas y permisos por usuario](supabase/migrations/202612300001_library.sql)
 2. [Validación de datos e imágenes privadas](supabase/migrations/20261231151117_library_validation.sql)
+3. [Estado Jugado](supabase/migrations/20261231174503_played_status.sql)
+
+Aplica la tercera migración antes de publicar el cliente con el estado **Jugado**. Conserva los estados de las fichas existentes.
 
 Si actualizas una instalación existente, conserva una copia protegida y revisa las filas incompatibles antes de validar la nueva restricción. Aplica la segunda migración antes de publicar el cliente que usa la versión 2. El cliente convierte los datos compatibles al guardarlos.
 

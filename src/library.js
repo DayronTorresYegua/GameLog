@@ -4,6 +4,7 @@ import { systems } from './systems.js'
 
 export const states = {
   playing: { label: 'Jugando', tab: 'Jugando', color: '#46d79a' },
+  played: { label: 'Jugado', tab: 'Jugados', color: '#41d4ee' },
   completed: { label: 'Completado', tab: 'Completados', color: '#66a7ff' },
   planned: { label: 'Por jugar', tab: 'Por jugar', color: '#b194ff' },
   paused: { label: 'En pausa', tab: 'En pausa', color: '#f4bd53' },
