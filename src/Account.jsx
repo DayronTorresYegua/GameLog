@@ -6,6 +6,13 @@ import './account.css'
 
 const Logout = createContext(null)
 const sentMessage = 'Revisa tu correo. Si la solicitud procede, recibirás un enlace para abrir en este navegador.'
+const taken = 'Ese nombre de usuario ya está ocupado. Elige otro.'
+
+async function available(username) {
+  const { data, error } = await cloud.rpc('username_available', { candidate: username })
+  if (error || typeof data !== 'boolean') throw new Error('Username check failed')
+  return data
+}
 
 export function Session({ children }) {
   const [user, setUser] = useState(cloud ? undefined : null)
@@ -80,7 +87,13 @@ export function AccountDialog({ close, initial = 'login' }) {
       const auth = cloud.auth
       let response
       if (login) response = await auth.signInWithPassword({ email, password })
-      if (register) response = await auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } })
+      if (register) {
+        const username = fields.get('username')
+        if (!await available(username)) return setError(taken)
+        response = await auth.signUp({ email, password, options: { emailRedirectTo: redirectTo, data: { username } } })
+        // Two registrations can pass the initial check before either transaction commits.
+        if (response.error?.status >= 500 && !await available(username)) return setError(taken)
+      }
       if (mode === 'reset') response = await auth.resetPasswordForEmail(email, { redirectTo })
       if (mode === 'update') response = await auth.updateUser({ password })
       if (response.error) throw response.error
@@ -88,14 +101,23 @@ export function AccountDialog({ close, initial = 'login' }) {
         setSent(sentMessage)
       } else close()
     } catch (reason) {
-      if (login) setError('No se pudo iniciar sesión. Revisa los datos e inténtalo de nuevo.')
-      else if ((register || mode === 'reset') && reason.status >= 400 && reason.status < 500) setSent(sentMessage)
+      if (reason.status === 429) setError('Demasiados intentos. Espera unos minutos antes de volver a intentarlo.')
+      else if (login) setError('No se pudo iniciar sesión. Revisa el correo y la contraseña y comprueba que hayas confirmado la cuenta.')
+      else if (reason.code === 'weak_password') setError('Elige una contraseña más segura.')
+      else if (reason.code === 'email_address_not_authorized' || /error sending (confirmation|recovery) email/i.test(reason.message)) {
+        setError('No se pudo enviar el correo. Inténtalo más tarde o contacta con soporte.')
+      } else if ((register || mode === 'reset') && reason.status >= 400 && reason.status < 500) setSent(sentMessage)
       else setError('No se pudo completar la solicitud. Comprueba los datos y la conexión.')
     } finally { setBusy(false) }
   }
   return <Dialog title={titles[mode]} className="account edit-dialog" close={close}>
     {sent ? <p role="status">{sent}</p> : <form onSubmit={submit}>
       {(login || register) && <p>Guarda tu biblioteca y tu perfil en la nube para acceder desde otros dispositivos.</p>}
+      {register && <label>Nombre de usuario
+        <input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false}
+          required pattern="[A-Za-z0-9_]{3,24}" maxLength={24} aria-describedby="username-help"/>
+        <small id="username-help">De 3 a 24 caracteres. Usa letras de la A a la Z, números o guion bajo.</small>
+      </label>}
       {mode !== 'update' && <label>Correo electrónico
         <input type="email" name="email" autoComplete="email" data-initial-focus required/>
       </label>}
