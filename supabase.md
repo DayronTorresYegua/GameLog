@@ -27,7 +27,7 @@ Nunca pongas una clave secreta, `service_role`, contraseña o credencial privada
 
 ## Direcciones de retorno
 
-En **Authentication → URL Configuration** la **Site URL** de GameLog es `https://gamelog-app.vercel.app/`. En **Redirect URLs** permite esa misma dirección y, para pruebas locales, `http://127.0.0.1:5173/`. Respeta las mayúsculas y la barra final. Retira la dirección de GitHub Pages cuando termine la migración. Evita comodines que autoricen otros sitios.
+En **Authentication → URL Configuration** la **Site URL** de GameLog es `https://gamelog-app.vercel.app/`. En **Redirect URLs** permite esa misma dirección y, para pruebas locales, `http://127.0.0.1:5173/`. Respeta las mayúsculas y la barra final. Evita comodines que autoricen otros sitios.
 
 ## Correo
 

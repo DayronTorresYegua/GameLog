@@ -9,7 +9,7 @@ from pathlib import Path
 accounts = '--accounts' in sys.argv
 folder = '.test-results/account' if accounts else 'dist-vercel'
 
-class Pages(SimpleHTTPRequestHandler):
+class StaticSite(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=folder, **kwargs)
 
@@ -17,7 +17,7 @@ class Pages(SimpleHTTPRequestHandler):
         pass
 
 assert (Path(folder) / 'index.html').exists(), 'Run npm run build:vercel first'
-with ThreadingHTTPServer(('127.0.0.1', 0), Pages) as server:
+with ThreadingHTTPServer(('127.0.0.1', 0), StaticSite) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     os.environ['GAMELOG_URL'] = f'http://127.0.0.1:{server.server_port}/'
     try:

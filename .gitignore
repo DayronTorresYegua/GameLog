@@ -1,11 +1,11 @@
 node_modules/
 dist/
+dist-*/
 *.local
 .test-results/
 __pycache__/
 .venv/
 .metadata.zip
-dist-pages/
 .env
 .env.*
 *.log
@@ -14,4 +14,3 @@ Thumbs.db
 *.partial
 GameLog-????-??-??.json
 .vercel/
-dist-vercel/

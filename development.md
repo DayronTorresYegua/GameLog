@@ -10,7 +10,7 @@ El proyecto usa React y Vite. Con Node.js 24 o 26, ejecuta `npm ci` y después `
 
 Importa el repositorio de GitHub en [Vercel](https://vercel.com/new) y selecciona la raíz del proyecto. Usa la rama `main` para producción. El archivo [vercel.json](vercel.json) define la instalación, las pruebas, la compilación con Vite y la carpeta de salida. Vercel recibe directamente los cambios de GitHub. La publicación puede continuar aunque el servicio de GitHub Actions tenga retrasos.
 
-Después del primer despliegue, copia el dominio estable de producción desde **Settings → Domains** y configura [las direcciones de retorno de Supabase](supabase.md#direcciones-de-retorno). No uses la URL de una vista previa para los correos de confirmación. Si quieres mantener únicamente Vercel, despublica el sitio de GitHub Pages después de trasladar los datos locales.
+El dominio de producción es [gamelog-app.vercel.app](https://gamelog-app.vercel.app/). Si cambias el dominio en **Settings → Domains**, actualiza también [las direcciones de retorno de Supabase](supabase.md#direcciones-de-retorno). Usa siempre la URL de producción para los correos de confirmación.
 
 ## Catálogo
 
@@ -31,7 +31,7 @@ Consulta [Supabase](supabase.md) para conectar la base de datos. Sin configuraci
 
 - `npm test` comprueba catálogo, búsqueda, filtros, fechas, puntuaciones y copias.
 - `npm run build:vercel` genera la versión estática en `dist-vercel/`.
-- Con Python, Playwright y Chrome instalados, ejecuta `python tests/pages.py` tras compilar para probar la versión estática en la raíz del dominio con perfiles temporales. Las capturas se guardan en `.test-results/`.
+- Con Python, Playwright y Chrome instalados, ejecuta `python tests/vercel.py` tras compilar para probar la versión estática en la raíz del dominio con perfiles temporales. Las capturas se guardan en `.test-results/`.
 
 Para probar cuentas sin enviar correos ni conectar a Supabase, compila con estas variables temporales en una sesión PowerShell independiente.
 
@@ -39,7 +39,7 @@ Para probar cuentas sin enviar correos ni conectar a Supabase, compila con estas
 $env:VITE_SUPABASE_URL = 'https://gamelog-test.invalid'
 $env:VITE_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_test'
 npm run build:vercel -- --outDir .test-results/account
-python tests/pages.py --accounts
+python tests/vercel.py --accounts
 ```
 
 La prueba simula las respuestas HTTP de Supabase en Chrome y comprueba la copia local, los conflictos, los cambios de usuario y la solicitud de recuperación de contraseña.

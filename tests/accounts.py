@@ -1,4 +1,4 @@
-"""Two isolated browsers against a simulated Supabase API. Run via pages.py --accounts."""
+"""Two isolated browsers against a simulated Supabase API. Run via vercel.py --accounts."""
 import os
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright, expect
