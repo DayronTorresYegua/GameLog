@@ -1,39 +1,94 @@
 # Desarrollo de GameLog
 
-[Volver al inicio](README.md) · [Guía de uso](guide.md)
+[Inicio](README.md) · [Guía de uso](guide.md) · [Supabase](supabase.md) · [Recursos gráficos](ARTE.md)
 
-## Entorno local
+GameLog usa React y Vite. El repositorio incluye el catálogo necesario para empezar. Las cuentas son opcionales y [Vercel](#publicación-en-vercel) sirve la aplicación en producción.
 
-El proyecto usa React y Vite. Con Node.js 24 o 26, ejecuta `npm ci` y después `npm run dev`. Abre la dirección que indique Vite. En Windows, **Abrir GameLog.cmd** inicia la versión compilada. Para actualizar esa versión ejecuta `npm run build`. El lanzador y el servidor de desarrollo comparten el puerto 5173.
+## Ejecutar en local
 
-## Vercel
+Usa Node.js 24 o 26 con npm. Desde la raíz del repositorio, ejecuta los comandos en orden y abre la dirección que muestra Vite.
 
-Importa el repositorio de GitHub en [Vercel](https://vercel.com/new) y selecciona la raíz del proyecto. Usa la rama `main` para producción. El archivo [vercel.json](vercel.json) define la instalación, las pruebas, la compilación con Vite y la carpeta de salida. Vercel recibe directamente los cambios de GitHub. La publicación puede continuar aunque el servicio de GitHub Actions tenga retrasos.
+```sh
+npm ci
+npm run dev
+```
 
-El dominio de producción es [gamelog-app.vercel.app](https://gamelog-app.vercel.app/). Si cambias el dominio en **Settings → Domains**, actualiza también [las direcciones de retorno de Supabase](supabase.md#direcciones-de-retorno). Usa siempre la URL de producción para los correos de confirmación.
+Si no configuras [Supabase](supabase.md#cliente-web), puedes trabajar con la biblioteca local. Para probar cuentas sin contactar con un servidor real, usa [la prueba con Supabase simulado](#pruebas-de-cuentas).
+
+| Comando | Resultado |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con recarga al editar. |
+| `npm run build` | Compila la aplicación local en `dist/`. |
+| `npm start` | Sirve la compilación local con Vite en el puerto 5173. |
+| `npm run preview` | Abre la vista previa de `dist/` en el puerto que indique Vite. |
+| `npm run build:vercel` | Genera la versión estática con el catálogo para el navegador en `dist-vercel/`. |
+| `npm test` | Ejecuta las pruebas de Node.js del catálogo, la biblioteca y los cambios en la nube. |
+
+En Windows, [Abrir GameLog.cmd](Abrir%20GameLog.cmd) abre la instancia local si ya está en marcha. Si hace falta, instala las dependencias y genera `dist/` antes de iniciar la vista previa. Cuando ya existe una compilación, ejecuta `npm run build` para incorporar cambios. Desarrollo y vista previa con `npm start` comparten el puerto 5173.
+
+## Dónde está cada función
+
+| Función | Archivos principales |
+| --- | --- |
+| Navegación, biblioteca y fichas | [App.jsx](src/App.jsx), [Library.jsx](src/Library.jsx), [Dialogs.jsx](src/Dialogs.jsx) |
+| Exploración y búsqueda | [Explore.jsx](src/Explore.jsx), [useCatalog.jsx](src/useCatalog.jsx), [catalogIndex.js](src/catalogIndex.js) |
+| Filtros, fechas, importación y exportación | [library.js](src/library.js) |
+| Persistencia local y sincronización | [storage.js](src/storage.js), [useLibrary.js](src/useLibrary.js), [cloud.js](src/cloud.js) |
+| Cuentas, perfil y estadísticas | [Account.jsx](src/Account.jsx), [ProfileImage.jsx](src/ProfileImage.jsx), [Statistics.jsx](src/Statistics.jsx) |
 
 ## Catálogo
 
-El buscador combina una selección de títulos con el índice de [LaunchBox](https://gamesdb.launchbox-app.com/Metadata.zip) incluido en `server/catalog.json.gz`. El índice agrupa alias regionales y prioriza ediciones publicadas. El [flujo semanal](.github/workflows/catalog.yml) de GitHub Actions descarga el ZIP y genera el catálogo cada lunes a las 04:23 UTC. Si los datos cambian y pasan las pruebas, el bot actualiza únicamente `server/catalog.json.gz` y `src/systems.js` en `main`. El cambio llega a Vercel mediante la integración Git. Antes de trabajar en local usa `git pull --ff-only` con el directorio limpio para incorporar posibles actualizaciones.
+La [selección integrada](src/catalog.js) se combina con el índice de LaunchBox de `server/catalog.json.gz`. El buscador reconoce nombres alternativos y elimina duplicados por título normalizado. Por ejemplo, `pokemon emerald` y `pokemon esmeralda` encuentran la misma ficha.
 
-El flujo necesita permiso para escribir en `main`. Si hay reglas de protección que lo impiden, revisa el resultado en **Actions → Actualizar catálogo de GameLog**. También puedes ejecutarlo manualmente. El proceso se detiene si falla la descarga, si hay menos de 130.000 títulos o 70.000 portadas o si fallan las pruebas.
+| Entorno | Cómo se resuelven las búsquedas |
+| --- | --- |
+| Producción y compilaciones en modo `vercel` | Un [Web Worker](src/catalog.worker.js) carga el índice en el navegador cuando se necesita. Las portadas externas requieren conexión. |
+| Desarrollo y vista previa local de `dist/` | El [servidor de Vite](server/search.js) consulta el índice y también busca en Steam cuando se escriben dos o más caracteres en **Explorar** o **Añadir juego**. |
 
-Para regenerarlo en local, instala curl, coloca una copia reciente de los metadatos en `.metadata.zip` en la raíz y ejecuta `python server/build_catalog.py` con Python 3.14. El script descarga el archivo solo si falta. Reinicia el servidor o vuelve a compilar después del cambio.
+### Actualización del catálogo
 
-- En la web estática, un Web Worker procesa el índice comprimido en el navegador. Las portadas externas requieren conexión.
-- En desarrollo, el servidor procesa el índice y envía a Steam las búsquedas de dos o más caracteres de **Explorar** y **Añadir juego**.
+El [flujo de GitHub Actions](.github/workflows/catalog.yml) está programado para los lunes a las 04:23 UTC. También puede iniciarse en **Actions → Actualizar catálogo de GameLog → Run workflow** sobre `main`.
 
-## Cuentas
+1. Descarga los metadatos de LaunchBox y ejecuta [el generador](server/build_catalog.py). El proceso se detiene si el índice contiene menos de 130.000 títulos o menos de 70.000 portadas.
+2. Instala las dependencias, ejecuta `npm test` y compila para Vercel.
+3. Si hay cambios, el bot sube únicamente `server/catalog.json.gz` y `src/systems.js` a `main`. El flujo necesita permiso de escritura en esa rama.
 
-Consulta [Supabase](supabase.md) para conectar la base de datos. Sin configuración de Supabase, la aplicación utiliza la biblioteca local.
+Los títulos nuevos aparecen en el buscador cuando figuran en los metadatos y se publica la compilación actualizada. Las colecciones personales se guardan por separado.
+
+Como el bot puede haber actualizado `main`, comprueba el estado de Git antes de trabajar. Si estás en `main` y tienes el directorio limpio, puedes incorporar sus cambios con `git pull --ff-only`.
+
+### Regenerar el índice en local
+
+Usa Python 3.14 y `curl`, como en la automatización. El script reutiliza `.metadata.zip` si existe en la raíz. Para obtener una descarga nueva, aparta antes el ZIP anterior. Si falta, el script lo descarga de LaunchBox.
+
+```sh
+python server/build_catalog.py
+npm test
+npm run build:vercel
+```
+
+Reinicia el servidor de desarrollo si ya había cargado el índice anterior. El ZIP y los archivos temporales quedan fuera de Git.
 
 ## Pruebas
 
-- `npm test` comprueba catálogo, búsqueda, filtros, fechas, puntuaciones y copias.
-- `npm run build:vercel` genera la versión estática en `dist-vercel/`.
-- Con Python, Playwright y Chrome instalados, ejecuta `python tests/vercel.py` tras compilar para probar la versión estática en la raíz del dominio con perfiles temporales. Las capturas se guardan en `.test-results/`.
+Las pruebas de navegador necesitan Google Chrome instalado en el equipo y [Playwright para Python](https://playwright.dev/python/docs/library) en tu entorno de Python. Ejecuta los comandos desde la raíz.
 
-Para probar cuentas sin enviar correos ni conectar a Supabase, compila con estas variables temporales en una sesión PowerShell independiente.
+```sh
+python -m pip install playwright
+npm run build:vercel
+python tests/vercel.py
+```
+
+[El servidor de pruebas](tests/vercel.py) abre la compilación de `dist-vercel/` en un puerto temporal y ejecuta [exploración](tests/explore.py) y [biblioteca](tests/flows.py) con perfiles aislados en escritorio y móvil. Las capturas se guardan en `.test-results/`.
+
+Con `npm run dev` activo en otra terminal, puedes ejecutar dos comprobaciones adicionales.
+
+- `python tests/catalog.py` prueba la búsqueda, la paginación y los filtros.
+- `python tests/profile.py` prueba el avatar, el fondo, el encuadre y la persistencia tras recargar.
+
+### Pruebas de cuentas
+
+En una sesión independiente de PowerShell, ejecuta el siguiente bloque. Cierra esa sesión al terminar para descartar las variables temporales.
 
 ```powershell
 $env:VITE_SUPABASE_URL = 'https://gamelog-test.invalid'
@@ -42,8 +97,10 @@ npm run build:vercel -- --outDir .test-results/account
 python tests/vercel.py --accounts
 ```
 
-La prueba simula las respuestas HTTP de Supabase en Chrome y comprueba la copia local, los conflictos, los cambios de usuario y la solicitud de recuperación de contraseña.
+[La prueba de cuentas](tests/accounts.py) simula Supabase en Chrome. Comprueba el registro, la copia local, los conflictos entre dos dispositivos, el cambio de cuenta y la solicitud de recuperación. Para comprobar la entrega real de mensajes, sigue la [prueba de correo](supabase.md#correo).
 
-## Recursos gráficos
+## Publicación en Vercel
 
-Las portadas proceden de Steam, LaunchBox, Twitch e IGDB. El logotipo es un SVG propio. El icono del mando procede de [Lucide](https://lucide.dev/icons/gamepad-2).
+El repositorio oficial ya está conectado a [GameLog en Vercel](https://gamelog-app.vercel.app/). Los cambios en `main` activan el despliegue. [vercel.json](vercel.json) define la instalación con `npm ci`, las pruebas y la compilación con `npm test && npm run build:vercel`. Vercel publica `dist-vercel/`.
+
+Si el despliegue falla, revisa el registro de compilación en **Vercel → Deployments**. Si falta una actualización del catálogo, comprueba primero si GitHub Actions generó un cambio en `main`. Para cambiar de dominio, actualiza también [las direcciones de retorno de Supabase](supabase.md#direcciones-de-retorno).

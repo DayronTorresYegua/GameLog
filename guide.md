@@ -1,49 +1,90 @@
-# Guía de GameLog
+# Guía de uso de GameLog
 
-[Abrir GameLog](https://gamelog-app.vercel.app/) · [Volver al inicio](README.md)
+[Abrir GameLog](https://gamelog-app.vercel.app/) · [Inicio del repositorio](README.md)
 
-## Añadir tu primer juego
+[Buscar y añadir](#buscar-y-añadir-juegos) · [Biblioteca](#organizar-tu-biblioteca) · [Perfil](#personalizar-el-perfil) · [Cuenta](#cuentas-y-sincronización) · [Copias](#exportar-e-importar-una-copia)
 
-Abre **Explorar** y busca por nombre o filtra por plataforma, género y año. Pulsa **Añadir** en la portada. Si ya lo tienes, podrás editarlo desde ahí.
+## Buscar y añadir juegos
 
-También puedes usar **Añadir juego** desde la cabecera. Prueba con el nombre original si la edición que buscas tiene otro título. Si falta en el catálogo, usa **Añadir manualmente**.
+**Explorar** busca en el catálogo de GameLog. **Biblioteca** busca entre los juegos que ya has guardado. Si escribes un título en la biblioteca, también puedes seguir el enlace **Buscar «…» en el catálogo de juegos**.
 
-El catálogo proporciona título, año y género. Puedes elegir plataforma cuando hay varias disponibles. Elige un estado y, si quieres, añade una puntuación de 0 a 10, notas o fechas de inicio y fin. Puedes indicar solo una fecha.
+1. En **Explorar**, escribe el título o combina los filtros de plataforma, género y año de salida. Prueba con `pokemon esmeralda` para buscar sin tildes. Si faltan resultados, pulsa **Ver más juegos**.
+2. Pulsa **Añadir** en la portada. Si el juego ya está en tu biblioteca, la portada muestra su estado y abre la ficha para editarla.
+3. Revisa la plataforma y el estado. El catálogo proporciona el título, el género y el año cuando están disponibles. Solo puedes elegir plataforma si hay varias. Cada título tiene una única ficha en tu biblioteca.
+4. Pulsa **Añadir juego**. Puedes seguir explorando o volver a **Biblioteca**.
+
+### Si no encuentras un título
+
+Prueba **Limpiar filtros** y busca el nombre original o una variante regional. El catálogo [se actualiza semanalmente](development.md#actualización-del-catálogo), pero algunas ediciones pueden tardar en aparecer.
+
+Desde la cabecera, abre **Añadir juego → Añadir manualmente**. Revisa el título antes de guardar, porque después queda fijo. La plataforma y el año figuran como **Sin datos** y el género como **Sin clasificar**. Puedes añadir una portada, fechas, notas, puntuación y estado.
 
 ## Organizar tu biblioteca
 
-**Biblioteca → Todos** reúne la colección en **Mis juegos**. Cambia entre lista y cuadrícula o filtra por estado, género y plataforma. La tecla `/` lleva al buscador de la biblioteca.
+**Biblioteca → Todos** muestra una sola colección bajo **Mis juegos**. Pulsa el punto de color junto al título para cambiar su estado.
 
-- Pulsa el punto de color junto al juego para cambiar su estado.
-- Abre la portada para editar la ficha.
-- Pulsa el corazón para incluirlo en **Favoritos**.
-- Consulta **Estadísticas** para ver cómo se distribuye tu colección.
+| Color | Estado |
+| --- | --- |
+| Verde | Jugando |
+| Azul | Completado |
+| Morado | Por jugar |
+| Amarillo | En pausa |
+| Rojo | Abandonado |
+
+- **Buscar y filtrar.** En **Biblioteca** y **Favoritos**, pulsa `/` para ir al buscador y `Esc` para vaciarlo. Combina estado, plataforma y género. Si hay juegos con año conocido, aparece el filtro **Año de salida**.
+- **Ordenar y cambiar de vista.** Ordena por última actividad, título, puntuación o año de salida. La vista de lista o cuadrícula se recuerda en ese navegador.
+- **Favoritos.** Pulsa el corazón para añadir o quitar un favorito. Al quitar el corazón, el juego sigue en la biblioteca.
+- **Estadísticas.** Consulta el reparto por estado, plataforma y género. **Mejor valorados** muestra hasta cinco juegos con puntuación. Pulsa uno para abrirlo.
+
+### Editar o quitar un juego
+
+Pulsa la portada o el título para abrir la ficha. Termina con **Guardar cambios**.
+
+| Campo | Qué puedes guardar |
+| --- | --- |
+| Puntuación | De 0 a 10, con un decimal. Déjala vacía si aún no quieres puntuar. |
+| Fecha de inicio y fecha de fin | Ambas son opcionales. Puedes indicar solo una. La fecha de fin puede coincidir con la de inicio o ser posterior. |
+| Notas | Hasta 5.000 caracteres para impresiones, objetivos o progreso. |
+| Portada | Pulsa la imagen de la ficha y elige un JPG, PNG o WebP de hasta 5 MB. |
+
+Para eliminar una ficha, abre el menú **⋯ → Quitar de la biblioteca** y confirma con **Quitar juego**. También se eliminan sus notas, fechas y puntuación.
 
 ## Personalizar el perfil
 
-En **Editar perfil** puedes cambiar el nombre, la foto y el fondo. Arrastra cada imagen o usa las flechas del teclado para encuadrarla. Ajusta el zoom y pulsa **Guardar cambios**.
+En **Editar perfil** puedes cambiar el nombre, la foto y el fondo de la cabecera. Cada imagen admite JPG, PNG o WebP de hasta 10 MB. Arrastra la imagen o usa las flechas del teclado para encuadrarla, ajusta el zoom y pulsa **Guardar cambios**.
 
-Si quitas la foto, verás la inicial de tu nombre. Si también dejas el nombre en blanco, aparecerá un mando.
+Sin foto, aparece la inicial de tu nombre. Si también dejas el nombre vacío, verás un mando. Al quitar el fondo se recupera el degradado azul.
 
 ## Cuentas y sincronización
 
-1. Abre el menú del avatar y elige **Iniciar sesión**. Si es tu primera vez, pulsa **Crear cuenta**.
-2. Si recibes un enlace de confirmación, ábrelo en el mismo navegador donde empezaste. Para restablecer la contraseña, usa **Olvidé mi contraseña**.
-3. En una cuenta nueva, pulsa **Copiar a mi cuenta** antes de añadir juegos o editar el perfil. Revisa el correo de destino y confirma. Se copian la biblioteca local y el perfil sin borrar los originales. Si tu cuenta ya contiene datos, puedes utilizar una copia JSON para reemplazar los juegos.
-4. Inicia sesión con la misma cuenta en el otro dispositivo. Se sincronizan los juegos, sus estados, fechas, notas, puntuaciones, favoritos, el nombre, las imágenes y sus encuadres.
+Abre el menú del avatar y elige **Iniciar sesión**. Para registrarte, pulsa **Crear cuenta**, escribe tu correo y elige una contraseña de al menos ocho caracteres. Abre el enlace de confirmación en el mismo navegador y dispositivo donde iniciaste el registro.
 
-Los cambios en la cuenta requieren conexión. GameLog consulta las novedades al volver a la pestaña y cada 30 segundos mientras esté visible y sin ningún editor abierto. Si dos dispositivos guardan a la vez, se conserva el primer cambio. Cierra la ficha, revisa la versión actual y vuelve a aplicar el tuyo.
+Si olvidaste la contraseña, abre **Iniciar sesión → Olvidé mi contraseña**, escribe tu correo y pulsa **Enviar enlace**. Abre el enlace en ese mismo navegador y elige una nueva contraseña.
 
-**Cerrar sesión** vuelve a la biblioteca local de ese navegador. En un equipo compartido, recuerda que los datos guardados sin cuenta seguirán disponibles.
+### Copiar los datos locales a tu cuenta
 
-## Trasladar la biblioteca o hacer una copia
+La biblioteca local y la de la cuenta se guardan por separado. Haz la primera copia desde el navegador y la dirección web donde tienes los datos.
 
-Si cambias de dominio, exporta la biblioteca local desde la dirección antigua antes de importarla en la nueva. Si ya guardaste tu biblioteca en la nube, inicia sesión con la misma cuenta en el nuevo dominio.
+1. Inicia sesión en una cuenta que aún no haya guardado juegos ni cambios de perfil.
+2. Si hay datos locales, verás **Copiar a mi cuenta**. Pulsa el botón, comprueba el correo de destino y la cantidad de juegos, y confirma.
+3. Abre GameLog en otro dispositivo e inicia sesión con la misma cuenta. Verás los juegos y el perfil, incluidas las imágenes y sus encuadres.
 
-Sin cuenta, el navegador guarda los datos en IndexedDB. Cada navegador, dispositivo y origen web tiene su propio almacenamiento. Las actualizaciones de la web conservan los datos en la misma dirección. Si borras los datos del sitio, puedes perder la colección.
+Los originales permanecen en el navegador. Si la cuenta ya tiene datos, puedes [importar una copia](#exportar-e-importar-una-copia) para sustituir los juegos. No hay fusión automática de colecciones.
 
-1. Abre el menú del avatar y pulsa **Exportar biblioteca**. Guarda el archivo JSON.
-2. En el navegador de destino, abre el menú del avatar y elige **Importar copia**.
-3. Comprueba el número de juegos antes de confirmar. **La importación reemplaza la colección de destino.**
+### Guardar desde varios dispositivos
 
-La copia incluye los juegos y sus portadas personalizadas. El nombre, la foto y el fondo del perfil se guardan por separado y quedan fuera de la copia.
+Los cambios en la cuenta requieren conexión. GameLog comprueba si hay novedades al volver a la pestaña y cada 30 segundos mientras esté visible y sin diálogos abiertos. Si otro dispositivo guardó antes, cierra la ficha, revisa los cambios y vuelve a aplicar los tuyos.
+
+**Cerrar sesión** vuelve a la biblioteca local de ese navegador. En un equipo compartido, recuerda que los datos locales seguirán disponibles.
+
+## Exportar e importar una copia
+
+Sin cuenta, los juegos y el perfil se guardan en el navegador mediante IndexedDB. Cambiar de navegador, dispositivo o dirección web abre un almacenamiento distinto. Si borras los datos del sitio puedes perder la colección local.
+
+**La importación reemplaza todos los juegos de destino.** Si estás conectado, el reemplazo afecta a la colección de tu cuenta en todos tus dispositivos. Exporta primero una copia del destino si quieres conservarla.
+
+1. En la biblioteca de origen, abre el menú del avatar y pulsa **Exportar biblioteca**. Guarda el archivo `GameLog-AAAA-MM-DD.json`.
+2. En el destino, comprueba si estás usando la cuenta o la biblioteca local. Elige **Importar copia** y selecciona el archivo.
+3. Revisa la cantidad de juegos y confirma con **Reemplazar biblioteca**.
+
+El archivo incluye las fichas, sus notas y las portadas que subiste. El nombre, la foto y el fondo del perfil quedan fuera de la copia. Para llevar también el perfil a otro dispositivo, utiliza la sincronización con tu cuenta.
