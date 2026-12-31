@@ -1,6 +1,6 @@
 # Guía de GameLog
 
-[Abrir GameLog](https://gamelog-beta-six.vercel.app/) · [Volver al inicio](README.md)
+[Abrir GameLog](https://gamelog-app.vercel.app/) · [Volver al inicio](README.md)
 
 ## Añadir tu primer juego
 
