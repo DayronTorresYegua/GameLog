@@ -16,3 +16,8 @@ GameLog-????-??-??.json
 GameLog-recuperacion-*.json
 .vercel/
 supabase/.temp/
+
+# Informes internos de seguridad
+/output/
+/security_best_practices_report.md
+/security_followup.md
