@@ -8,8 +8,8 @@ Esta guía explica cómo mantener la conexión de GameLog con Supabase. Si solo 
 
 | Datos | Sin iniciar sesión | Con sesión iniciada |
 | --- | --- | --- |
-| Juegos, estados, puntuaciones, favoritos, fechas, notas y portadas personalizadas | IndexedDB, base `gamelog` | Campo `games` de la cuenta |
-| Nombre, foto, fondo y encuadres | IndexedDB, base `gamelog-profile` | Campo `profile` de la cuenta |
+| Juegos, estados, puntuaciones, favoritos, fechas, notas y portadas personalizadas | IndexedDB, base `gamelog` | Campo `games` y tabla privada `gamelog_images` |
+| Nombre, foto, fondo y encuadres | IndexedDB, base `gamelog-profile` | Campo `profile` y tabla privada `gamelog_images` |
 | Preferencia de lista o cuadrícula | `localStorage` del navegador | `localStorage` del navegador |
 
 El [catálogo de búsqueda](development.md#catálogo) se distribuye con la aplicación. Supabase guarda por separado la colección y el perfil de cada usuario.
@@ -27,7 +27,7 @@ VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_TU_CLAVE_PUBLICA
 ```
 
-En Vercel, configura ambas variables en **Settings → Environment Variables** para el entorno que quieras cambiar y vuelve a desplegar.
+En Vercel, configura ambas variables en **Settings → Environment Variables** para el entorno que quieras cambiar y ajusta el origen de `connect-src` de [vercel.json](vercel.json) si la URL cambia antes de volver a desplegar.
 
 **Todo valor incluido en el cliente es visible en el navegador.** Mantén las claves secretas, `service_role` y las contraseñas fuera de las variables `VITE_` y del repositorio. La clave SMTP se introduce directamente en Supabase.
 
@@ -39,7 +39,21 @@ La tabla `public.gamelog_libraries` admite una fila por usuario. El primer guard
 
 - El rol `anon` carece de acceso a la tabla.
 - El rol `authenticated` tiene permisos de lectura, inserción y actualización. La política `own_library` de [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) comprueba que `user_id` coincida con el usuario autenticado.
-- Los juegos y el perfil son campos JSONB. Al editar un juego, el cliente envía la colección completa. Al editar el perfil, envía el perfil con sus imágenes. Los archivos grandes aumentan el volumen transferido.
+- Las fichas y los encuadres son JSONB. La versión 2 guarda las imágenes subidas en `public.gamelog_images` con una clave formada por el propietario y el hash del contenido. El rol autenticado solo puede insertar y leer imágenes propias. En una edición de notas se envían las fichas y sus referencias. La exportación vuelve a incluir las portadas.
+
+### Actualizar a la versión 2
+
+La [segunda migración](supabase/migrations/20261231151117_library_validation.sql) ya está aplicada y validada en GameLog. En un proyecto nuevo, aplícala después de la inicial y **antes de publicar el cliente nuevo**. Prueba primero en un entorno aislado con una copia protegida. Coordina el cambio de cliente con la migración porque la nueva restricción exige la versión 2 en cada escritura. Recarga las pestañas antiguas.
+
+La migración informa del número de filas incompatibles antes de añadir la restricción `NOT VALID`. Si la tabla está vacía, la migración valida la restricción en ese momento. Las filas existentes quedan en versión 1. El cliente las valida y las convierte en el siguiente guardado explícito. Revisa también los avisos del cliente, que comprueba dimensiones, plataformas, géneros y duplicados normalizados. Conserva una copia privada antes de corregir cualquier registro. Para comprobar el estado sin exponer los datos, usa esta consulta como administrador.
+
+```sql
+select schema_version, count(*) as filas,
+  count(*) filter (where not gamelog_private.valid_library(user_id, games, profile, schema_version)) as incompatibles
+from public.gamelog_libraries group by schema_version;
+```
+
+Solo cuando todas las filas estén en versión 2 y sean válidas, ejecuta `alter table public.gamelog_libraries validate constraint library_v2;`. El cliente no recibe permisos de borrado. Las imágenes sustituidas o subidas antes de un conflicto pueden quedar sin referencia hasta la baja de la cuenta. Revisa su volumen antes de planificar una limpieza administrativa.
 
 ## Cómo se sincronizan los cambios
 

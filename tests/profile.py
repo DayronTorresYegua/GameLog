@@ -7,6 +7,8 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome', headless=True)
     for width in [1440,390]:
         page = browser.new_page(has_touch=width < 500, viewport={'width': width, 'height': 850})
+        page.add_init_script("""window.violations = []
+          document.addEventListener('securitypolicyviolation',e => violations.push(e.effectiveDirective))""")
         page.goto(os.environ.get('GAMELOG_URL','http://127.0.0.1:5173/'),wait_until='networkidle')
         page.set_default_timeout(5000)
         def click(name):
@@ -58,6 +60,7 @@ with sync_playwright() as pw:
         shot('editor')
         click('Guardar cambios')
         expect(page.locator('.header-art img')).to_have_count(1)
+        assert not page.evaluate('violations')
         page.reload(wait_until='networkidle')
         expect(page.locator('.identity h1')).to_contain_text('Jugador personalizado')
         expect(page.locator('.header-art img')).to_have_count(1)

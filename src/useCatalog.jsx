@@ -1,7 +1,7 @@
 import { catalogRequest } from './catalogClient.js'
 import { useState, useRef, useEffect } from 'react'
 import { catalog, platformsById } from './catalog.js'
-import { matchesTitle, normalize } from './library.js'
+import { matchesTitle, normalize, validCover } from './library.js'
 import { searchOnline } from './onlineSearch.js'
 import { Cover } from './ui.jsx'
 
@@ -53,7 +53,7 @@ export function useCatalog(query, { browse = false, platform = '', genre = '', y
     const timer = setTimeout(async () => {
       try {
         const games = await searchOnline(term, signal)
-        if (!signal.aborted) setSteam(games)
+        if (!signal.aborted) setSteam(games.map(game => validCover(game.cover) ? game : { ...game, cover: '' }))
       } catch (e) {
         if (!signal.aborted) setError(e.message)
       } finally {

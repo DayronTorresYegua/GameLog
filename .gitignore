@@ -13,4 +13,6 @@ __pycache__/
 Thumbs.db
 *.partial
 GameLog-????-??-??.json
+GameLog-recuperacion-*.json
 .vercel/
+supabase/.temp/

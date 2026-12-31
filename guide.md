@@ -88,3 +88,13 @@ Sin cuenta, los juegos y el perfil se guardan en el navegador mediante IndexedDB
 3. Revisa la cantidad de juegos y confirma con **Reemplazar biblioteca**.
 
 El archivo incluye las fichas, sus notas y las portadas que subiste. El nombre, la foto y el fondo del perfil quedan fuera de la copia. Para llevar también el perfil a otro dispositivo, utiliza la sincronización con tu cuenta.
+
+### Recuperar copias antiguas
+
+Antes de confirmar, revisa los ajustes propuestos. Si dos títulos coinciden al ignorar acentos o puntuación, GameLog propone añadir un número al segundo y conserva ambas fichas. Para una portada antigua de LaunchBox con nombre incompatible puedes aceptar la importación sin esa imagen o cancelar. El archivo original permanece intacto. Si otra pestaña cambia la biblioteca o el perfil mientras confirmas, revisa los datos actuales antes de reemplazarlos.
+
+Cada copia admite hasta **32 MiB y 10.000 juegos**, con títulos de hasta 200 caracteres y notas de hasta 5.000. Cada portada admite 5 MiB y cada imagen de perfil, 10 MiB. Usa imágenes de hasta 8.192 píxeles por lado y 24 megapíxeles. Al subirlas desde el editor, la aplicación las vuelve a codificar y reduce su lado mayor a 1.200 píxeles para las portadas, 768 para el avatar y 2.048 para el fondo.
+
+Si la copia supera los 32 MiB, guarda el original y, desde la raíz del proyecto con Node.js instalado, crea una copia compacta con `node server/migrate_backup.js original.json nueva.json`. La herramienta local admite archivos de hasta 256 MiB y se detiene si el destino ya existe. Si la copia sigue pesando demasiado, añade `--omit-images` para excluir las imágenes incrustadas de la nueva copia. Revisa el resumen de ajustes antes de importar. Si hay más de 10.000 juegos, prepara una selección en una copia del archivo. Cada importación sustituye la colección anterior.
+
+Si los datos de la nube son incompatibles, pulsa **Descargar datos originales**. Guarda el archivo en privado. Puede incluir referencias internas a imágenes de la cuenta y requiere revisión antes de convertirlo en una copia portátil. La aplicación mantiene el guardado desactivado hasta que pueda leer una versión válida.

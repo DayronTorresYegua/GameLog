@@ -1,9 +1,10 @@
+import { readCover } from './images.js'
 import { LibraryConflict } from './storage.js'
 import { catalogRequest } from './catalogClient.js'
 import { useState, useEffect, useRef } from 'react'
 import { Check, Heart, ImagePlus, LoaderCircle, Plus, Search, SquarePen, Trash2, X } from 'lucide-react'
 import { catalog, platformsById } from './catalog.js'
-import { normalize, states, validDates } from './library.js'
+import { normalize, states, validDates, InvalidData } from './library.js'
 import { useCatalog, ResultCover, libraryLookup } from './useCatalog.jsx'
 import { Cover, Dialog, Popup, StateLabel } from './ui.jsx'
 import { ChevronDown } from 'lucide-react'
@@ -59,24 +60,11 @@ export function GameSearch({ games, initial, edit, select, close }) {
   </Dialog>
 }
 
-function readCover(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onerror = reject
-    reader.onload = () => {
-      const image = new Image()
-      image.onerror = reject
-      image.onload = () => resolve(reader.result)
-      image.src = reader.result
-    }
-    reader.readAsDataURL(file)
-  })
-}
-
 export function ProfileEditor({ remote, profile, close, save }) {
   const [draft, setDraft] = useState({ avatar: '', background: '', name: '', ...profile })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [conflict, setConflict] = useState(false)
   const avatar = useRef(null)
   const background = useRef(null)
   function change(key, value) {
@@ -95,8 +83,8 @@ export function ProfileEditor({ remote, profile, close, save }) {
       return setError('Elige una imagen JPG, PNG o WebP de hasta 10 MB.')
     }
     setBusy(true)
-    try { change(key, await readCover(file)) }
-    catch { setError('No se pudo leer la imagen. Prueba con otra.') }
+    try { change(key, await readCover(file, key)) }
+    catch (error) { setError(error.message) }
     finally { setBusy(false) }
   }
   async function submit(event) {
@@ -105,7 +93,9 @@ export function ProfileEditor({ remote, profile, close, save }) {
     setBusy(true)
     try { await save({ ...draft, name: draft.name.trim() }) }
     catch (reason) {
-      setError(reason instanceof LibraryConflict ? 'Cierra y abre el perfil para acceder a la versión más reciente.'
+      if (reason.recent) setConflict(true)
+      setError(reason instanceof InvalidData ? reason.message : reason.recent ? 'El perfil cambió en otra pestaña. Revisa la versión actual antes de reemplazarla.'
+        : reason instanceof LibraryConflict ? 'Cierra y abre el perfil para acceder a la versión más reciente.'
         : remote ? 'No se pudo guardar el perfil en la nube. Comprueba la conexión.'
           : 'No se pudo guardar el perfil. Comprueba el espacio disponible.')
       setBusy(false)
@@ -113,6 +103,12 @@ export function ProfileEditor({ remote, profile, close, save }) {
   }
   return <Dialog title="Editar perfil" className="edit-dialog profile-editor" close={close}>
     <form onSubmit={submit}>
+      {conflict && <section>
+        <p>Perfil actual de {profile.name || 'Jugador'}</p>
+        <div className="profile-picture"><Avatar profile={profile}/></div>
+        {profile.background && <img className="recent-background" src={profile.background} alt="Fondo actual"/>}
+        <p>Tu borrador se conserva debajo.</p>
+      </section>}
       {(draft.avatar || draft.background) && <p className="crop-tip">Arrastra la imagen para moverla y ajusta el zoom con la barra.</p>}
       <div className="profile-picture">
         {draft.avatar
@@ -145,7 +141,7 @@ export function ProfileEditor({ remote, profile, close, save }) {
       {error && <p role="alert" className="form-error">{error}</p>}
       <div className="dialog-actions">
         <button type="button" className="secondary" onClick={close}>Cancelar</button>
-        <button className="primary" type="submit" disabled={busy}>Guardar cambios</button>
+        <button className="primary" type="submit" disabled={busy}>{conflict ? 'Reemplazar perfil' : 'Guardar cambios'}</button>
       </div>
     </form>
   </Dialog>
@@ -169,7 +165,7 @@ export function GameEditor({ initial, games, close, save, error, isNew, addFavor
   }, [initial, platforms])
   const [draft, setDraft] = useState(() => ({
     status, startDate: '', endDate: '', favorite: addFavorite, notes: '',
-    ...initial, title: local?.title ?? initial.title, year: local?.year ?? initial.year,
+    ...initial, title: isNew ? local?.title ?? initial.title : initial.title, year: local?.year ?? initial.year,
     score: initial.score ?? '',
   }))
   const platform = platforms?.includes(draft.platform) ? draft.platform : platforms?.[0]
@@ -192,7 +188,7 @@ export function GameEditor({ initial, games, close, save, error, isNew, addFavor
     }
     setReading(true)
     try { set('cover', await readCover(selected)) }
-    catch { setProblem('No se pudo leer la imagen. Prueba con otra portada.') }
+    catch (error) { setProblem(error.message) }
     finally { setReading(false) }
   }
   function submit(e) {
@@ -220,7 +216,7 @@ export function GameEditor({ initial, games, close, save, error, isNew, addFavor
         </div>
         <div className="basic-fields">
           <label className="span-all">Título
-            {isNew && manual
+            {manual
               ? <input {...field('title')} required maxLength={200} placeholder="Título del juego" data-initial-focus=""/>
               : <output className="game-name">{draft.title}</output>}
           </label>
@@ -282,9 +278,17 @@ export function GameEditor({ initial, games, close, save, error, isNew, addFavor
   </Dialog>
 }
 
-export function Confirm({ title, text, button, close, act, error, danger = true }) {
+export function Confirm({ title, text, button, close, act, changes, recent, error, danger = true }) {
   return <Dialog title={title} close={close} className="confirm">
     <p>{text}</p>
+    {!!changes?.length && <div className="import-review">
+      <strong>Se aplicarán estos ajustes a la copia importada</strong>
+      {changes.map((change, i) => <p key={i}>{change}</p>)}
+    </div>}
+    {recent && <div className="import-review">
+      <strong>Biblioteca actual · {recent.length} juegos</strong>
+      {recent.map(g => <p key={g.id}>{g.title} · {states[g.status].label} {g.notes}</p>)}
+    </div>}
     {error && <p className="form-error" role="alert">{error}</p>}
     <div className="dialog-actions">
       <button type="button" className="secondary" onClick={close} data-initial-focus>Cancelar</button>

@@ -1,15 +1,33 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { Cloud, LoaderCircle, LogIn, LogOut } from 'lucide-react'
 import { cloud, redirectTo } from './cloud.js'
 import { Dialog } from './ui.jsx'
 import './account.css'
 
+const Logout = createContext(null)
+const sentMessage = 'Revisa tu correo. Si la solicitud procede, recibirás un enlace para abrir en este navegador.'
+
 export function Session({ children }) {
   const [user, setUser] = useState(cloud ? undefined : null)
+  const [warning, setWarning] = useState('')
+  const sessionId = useRef(0)
+  async function logout() {
+    const current = sessionId.current
+    try {
+      const { error } = await cloud.auth.signOut({ scope: 'local' })
+      if (error) throw error
+    } catch {
+      if (current === sessionId.current) setWarning('No se pudo confirmar la revocación en el servidor.')
+    }
+  }
   const [recovery, setRecovery] = useState(false)
   useEffect(() => {
     if (!cloud) return
     const { data } = cloud.auth.onAuthStateChange((event, session) => {
+      if (session) {
+        sessionId.current++
+        setWarning('')
+      }
       if (event === 'PASSWORD_RECOVERY') setRecovery(true)
       if (!session) setRecovery(false)
       setUser(session?.user || null)
@@ -18,34 +36,24 @@ export function Session({ children }) {
   }, [])
   if (user === undefined) return <div className="loading" role="status">Comprobando sesión…</div>
   if (recovery) return <AccountDialog initial="update" close={() => setRecovery(false)}/>
-  return children(user)
+  return <Logout.Provider value={logout}>
+    {warning && <div className="sync-banner" role="alert">
+      {user ? 'La sesión sigue abierta en este navegador.' : 'Sesión cerrada en este navegador.'} {warning}
+      <button onClick={() => setWarning('')}>Cerrar aviso</button>
+    </div>}
+    {children(user)}
+  </Logout.Provider>
 }
 
 export function AccountButton({ user, login }) {
-  const [error, setError] = useState(false)
+  const logout = useContext(Logout)
   if (!cloud) return null
   if (!user) return <button onClick={login}><LogIn/>Iniciar sesión</button>
-  async function logout() {
-    try {
-      const { error } = await cloud.auth.signOut({ scope: 'local' })
-      if (error) throw error
-    } catch { setError(true) }
-  }
-  return <button onClick={logout}><LogOut/>{error ? 'Reintentar cierre de sesión' : 'Cerrar sesión'}</button>
+  return <button onClick={logout}><LogOut/>Cerrar sesión</button>
 }
 
 const titles = {
   login: 'Iniciar sesión', register: 'Crear cuenta', reset: 'Enviar enlace', update: 'Cambiar contraseña',
-}
-const errors = {
-  invalid_credentials: 'El correo o la contraseña no son correctos.',
-  email_not_confirmed: 'Confirma tu correo antes de iniciar sesión.',
-  email_address_invalid: 'Revisa la dirección de correo o utiliza otra.',
-  email_address_not_authorized: 'El servicio de correo de GameLog aún está en pruebas y no puede enviar enlaces a esta dirección.',
-  weak_password: 'Prueba con una contraseña más larga y variada.',
-  user_already_exists: 'Ya existe una cuenta con ese correo.',
-  over_email_send_rate_limit: 'Espera un momento antes de solicitar otro correo.',
-  over_request_rate_limit: 'Demasiados intentos. Espera unos minutos.',
 }
 
 export function AccountDialog({ close, initial = 'login' }) {
@@ -77,13 +85,12 @@ export function AccountDialog({ close, initial = 'login' }) {
       if (mode === 'update') response = await auth.updateUser({ password })
       if (response.error) throw response.error
       if (mode === 'reset' || (register && !response.data.session)) {
-        setSent('Revisa tu correo y abre el enlace en este navegador para continuar.')
+        setSent(sentMessage)
       } else close()
     } catch (reason) {
-      const emailFailure = (register || mode === 'reset') && reason.status >= 500
-      setError(errors[reason.code] || (emailFailure
-        ? 'No se pudo enviar el enlace. Vuelve a intentarlo más tarde.'
-        : 'No se pudo completar la solicitud. Comprueba los datos y la conexión.'))
+      if (login) setError('No se pudo iniciar sesión. Revisa los datos e inténtalo de nuevo.')
+      else if ((register || mode === 'reset') && reason.status >= 400 && reason.status < 500) setSent(sentMessage)
+      else setError('No se pudo completar la solicitud. Comprueba los datos y la conexión.')
     } finally { setBusy(false) }
   }
   return <Dialog title={titles[mode]} className="account edit-dialog" close={close}>

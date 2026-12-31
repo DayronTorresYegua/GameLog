@@ -49,9 +49,9 @@ La [selección integrada](src/catalog.js) se combina con el índice de LaunchBox
 
 El [flujo de GitHub Actions](.github/workflows/catalog.yml) está programado para los lunes a las 04:23 UTC. También puede iniciarse en **Actions → Actualizar catálogo de GameLog → Run workflow** sobre `main`.
 
-1. Descarga los metadatos de LaunchBox y ejecuta [el generador](server/build_catalog.py). El proceso se detiene si el índice contiene menos de 130.000 títulos o menos de 70.000 portadas.
-2. Instala las dependencias, ejecuta `npm test` y compila para Vercel.
-3. Si hay cambios, el bot sube únicamente `server/catalog.json.gz` y `src/systems.js` a `main`. El flujo necesita permiso de escritura en esa rama.
+1. Descarga los metadatos de LaunchBox y ejecuta [el generador](server/build_catalog.py). La generación solo puede leer el repositorio. Los máximos son 192 MiB para el ZIP, 900 MiB para el XML, 12 MiB para el índice comprimido y 48 MiB para el JSON. Se exigen de 130.000 a 220.000 títulos y al menos 70.000 portadas.
+2. Ejecuta las pruebas de límites, instala las dependencias, ejecuta `npm test`, compila para Vercel y restaura una copia en Chrome. Entrega solo el índice y el módulo de plataformas como artefacto.
+3. Si hay cambios, el bot sube únicamente `server/catalog.json.gz` y `src/systems.js` a `main`. Solo el trabajo de publicación tiene permiso de escritura. Verifica los datos sin ejecutar el módulo descargado. Si cambian más del 10 % de las fichas o del número de portadas, o más de cinco plataformas, revisa el artefacto y tramita el cambio manualmente mediante una solicitud de incorporación.
 
 Los títulos nuevos aparecen en el buscador cuando figuran en los metadatos y se publica la compilación actualizada. Las colecciones personales se guardan por separado.
 
@@ -79,7 +79,9 @@ npm run build:vercel
 python tests/vercel.py
 ```
 
-[El servidor de pruebas](tests/vercel.py) abre la compilación de `dist-vercel/` en un puerto temporal y ejecuta [exploración](tests/explore.py) y [biblioteca](tests/flows.py) con perfiles aislados en escritorio y móvil. Las capturas se guardan en `.test-results/`.
+[El servidor de pruebas](tests/vercel.py) abre la compilación de `dist-vercel/` en un puerto temporal y ejecuta [exploración](tests/explore.py), [biblioteca](tests/flows.py), recuperación, conflictos, perfil y catálogo con perfiles aislados en escritorio y móvil. Las capturas se guardan en `.test-results/`.
+
+La prueba rápida `python tests/vercel.py --security` verifica la restauración de Super Metroid, los conflictos locales y la política CSP de Vercel. Añade `--report` para comprobarla en modo de informe. Ejecuta también `python tests/catalog_limits.py` y `python server/validate_catalog.py`. El comando `npm test` incluye PostgreSQL en memoria y la comprobación de cada fila del índice.
 
 Con `npm run dev` activo en otra terminal, puedes ejecutar dos comprobaciones adicionales.
 
@@ -97,7 +99,7 @@ npm run build:vercel -- --outDir .test-results/account
 python tests/vercel.py --accounts
 ```
 
-[La prueba de cuentas](tests/accounts.py) simula Supabase en Chrome. Comprueba el registro, la copia local, los conflictos entre dos dispositivos, el cambio de cuenta y la solicitud de recuperación. Para comprobar la entrega real de mensajes, sigue la [prueba de correo](supabase.md#correo).
+[La prueba de cuentas](tests/accounts.py) simula Supabase en Chrome. Comprueba el registro, la copia local, los conflictos entre dos dispositivos, el cambio de cuenta, las respuestas de error, los permisos simulados y la recuperación hasta cambiar la contraseña. Para comprobar la entrega real de mensajes, sigue la [prueba de correo](supabase.md#correo).
 
 ## Publicación en Vercel
 

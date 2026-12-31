@@ -1,4 +1,4 @@
-import { normalize } from './library.js'
+import { normalize, launchboxCover } from './library.js'
 
 const spanish = {
   Emerald: 'Esmeralda', FireRed: 'Rojo Fuego', LeafGreen: 'Verde Hoja', Yellow: 'Amarillo',
@@ -55,7 +55,7 @@ export function searchCatalog(index, query, offset = 0, { platform, genre, year 
   const rows = matches.flat()
   const games = rows.slice(offset, offset + 48).map(({ id, title, original, year, genre, platform, platforms, image }) => ({
     id: 'lb-' + id, title, original, year, genre, platform, platforms,
-    cover: image ? 'https://images.launchbox-app.com/' + image : '',
+    cover: launchboxCover(image),
   }))
   return { games, total: rows.length }
 }
