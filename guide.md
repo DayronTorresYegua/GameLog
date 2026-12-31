@@ -60,7 +60,9 @@ Sin foto, aparece la inicial de tu nombre. Si también dejas el nombre vacío, v
 
 ## Cuentas y sincronización
 
-Abre el menú del avatar y elige **Iniciar sesión**. Para registrarte, pulsa **Crear cuenta**, escribe tu correo y elige una contraseña de al menos ocho caracteres. Abre el enlace de confirmación en el mismo navegador y dispositivo donde iniciaste el registro.
+Abre el menú del avatar y elige **Iniciar sesión**. Para registrarte, pulsa **Crear cuenta**, elige un nombre de usuario único, escribe tu correo y elige una contraseña de al menos ocho caracteres. Abre el enlace de confirmación en el mismo navegador y dispositivo donde iniciaste el registro.
+
+El nombre de usuario admite de 3 a 24 letras de la A a la Z, números o guiones bajos. Por ejemplo, `Alex_1` y `alex_1` cuentan como el mismo nombre. Cambiar el nombre visible del perfil no cambia el de la cuenta. Para iniciar sesión, usa tu correo y contraseña.
 
 Si olvidaste la contraseña, abre **Iniciar sesión → Olvidé mi contraseña**, escribe tu correo y pulsa **Enviar enlace**. Abre el enlace en ese mismo navegador y elige una nueva contraseña.
 

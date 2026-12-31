@@ -13,8 +13,8 @@ test('Postgres validates snapshots, retains legacy rows and isolates libraries a
     create role anon;
     create role authenticated;
     create schema auth;
-    create table auth.users(id uuid primary key);
-    insert into auth.users values ('${one}'), ('${two}');
+    create table auth.users(id uuid primary key, raw_user_meta_data jsonb);
+    insert into auth.users(id) values ('${one}'), ('${two}');
     create function auth.uid() returns uuid language sql as
       $$ select current_setting('test.uid')::uuid $$;
     grant usage on schema auth to authenticated;
@@ -24,6 +24,19 @@ test('Postgres validates snapshots, retains legacy rows and isolates libraries a
   await migrate(migrations.shift())
   await db.exec(`insert into gamelog_libraries(user_id, games) values ('${one}', '[{}]')`)
   for (const file of migrations) await migrate(file)
+  const signup = username => db.query(
+    'insert into auth.users values (gen_random_uuid(), $1)', [JSON.stringify({ username })])
+  await signup('Player_1')
+  await assert.rejects(signup('player_1'), /gamelog_username_unique/)
+  for (const name of [undefined, 123, true]) await assert.rejects(signup(name), /Username required/)
+  for (const name of ['ab', 'a b', 'a'.repeat(25)]) await assert.rejects(signup(name), /check constraint/)
+  await db.exec('set role anon')
+  await assert.rejects(db.query('select * from gamelog_accounts.usernames'), /permission denied/)
+  const available = async name => (await db.query('select public.username_available($1) as ok', [name])).rows[0].ok
+  assert.equal(await available('PLAYER_1'), false)
+  assert.equal(await available('player_2'), true)
+  await db.exec("reset role; delete from auth.users where raw_user_meta_data is not null")
+  assert.equal(await available('Player_1'), true)
   await db.exec(`set role authenticated; set test.uid = '${one}'`)
   const read = async table => (await db.query('select * from ' + table)).rows
   assert.deepEqual((await read('gamelog_libraries'))[0].games, [{}])

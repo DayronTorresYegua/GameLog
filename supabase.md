@@ -26,6 +26,9 @@ En un proyecto nuevo, ejecuta las migraciones una sola vez y en este orden.
 1. [Bibliotecas y permisos por usuario](supabase/migrations/202612300001_library.sql)
 2. [Validación de datos e imágenes privadas](supabase/migrations/20261231151117_library_validation.sql)
 3. [Estado Jugado](supabase/migrations/20261231174503_played_status.sql)
+4. [Nombres de usuario únicos](supabase/migrations/20261231233559_unique_usernames.sql)
+
+Coordina la cuarta migración con el despliegue del formulario. El cliente necesita la función `username_available` y la base de datos exige `username` en los metadatos de cada alta nueva. Los clientes anteriores deben recargar la página para registrarse. Las cuentas existentes pueden seguir iniciando sesión con correo y contraseña. Mantén `gamelog_accounts` fuera de los esquemas expuestos por la API.
 
 Aplica la tercera migración antes de publicar el cliente con el estado **Jugado**. Conserva los estados de las fichas existentes.
 

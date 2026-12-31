@@ -17,6 +17,8 @@ def respond(route):
     params = parse_qs(url.query)
     path = url.path
     calls.append(path)
+    if path == '/rest/v1/rpc/username_available':
+        return route.fulfill(json=req.post_data_json['candidate'].lower() != 'ocupado')
     if path == '/auth/v1/token' and params.get('grant_type') == ['pkce']:
         assert req.post_data_json['code_verifier']
         return route.fulfill(json={'access_token':'uno','refresh_token':'local-test','expires_in':3600,
@@ -33,6 +35,9 @@ def respond(route):
         return route.fulfill(json={})
     if path == '/auth/v1/signup':
         assert params['redirect_to'] == [base]
+        assert req.post_data_json['data']['username'] == req.post_data_json['email'].split('@')[0]
+        if req.post_data_json['email'] == 'smtp@example.com':
+            return route.fulfill(status=500, json={'error_code':'unexpected_failure','message':'Error sending confirmation email'})
         if req.post_data_json['email'] == 'externo@example.com':
             return route.fulfill(status=400, json={'code':'email_address_not_authorized',
                 'error_code':'email_address_not_authorized','message':'Email address not authorized'})
@@ -83,6 +88,9 @@ def login(page, uid, register=False):
     expect(page.get_by_label('Correo electrónico')).to_be_visible()
     if register:
         btn(page,'Crear cuenta').click()
+        page.locator('input[name=username]').fill(uid)
+    else:
+        expect(page.locator('input[name=username]')).to_have_count(0)
     page.get_by_label('Correo electrónico').fill(uid+'@example.com')
     page.get_by_label('Contraseña',exact=True).fill('example12345')
     page.locator('dialog [type=submit]').click()
@@ -102,9 +110,14 @@ with sync_playwright() as pw:
         return page
     desktop = new_page(1320)
     phone = new_page(390)
-    login(phone,'externo',True)
-    expect(phone.get_by_text('Revisa tu correo',exact=False)).to_be_visible()
+    login(phone,'Ocupado',True)
+    expect(phone.get_by_role('alert')).to_contain_text('ocupado')
+    assert '/auth/v1/signup' not in calls
     btn(phone,'Cerrar').click()
+    for uid in ['externo','smtp']:
+        login(phone,uid,True)
+        expect(phone.get_by_role('alert')).to_contain_text('No se pudo enviar el correo')
+        btn(phone,'Cerrar').click()
     for code in ['email_not_confirmed','user_already_exists','user_not_found']:
         login(phone,code,True)
         expect(phone.get_by_text('Revisa tu correo',exact=False)).to_be_visible()
