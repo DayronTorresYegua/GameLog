@@ -9,7 +9,14 @@
 .brand { font-size: 22px }
 .header-art { position: absolute; inset: 0 0 49px; overflow: hidden; z-index: -2 }
 .profile-image { width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none }
-.profile-image[src$="/avatar.svg"] { image-rendering: pixelated }
+.default-avatar {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1;
+  background: var(--panel); color: var(--accent); user-select: none;
+  box-shadow: inset 0 0 0 1px var(--border); border-radius: inherit;
+  font: 700 48cqi/1 var(--heading);
+}
+.default-avatar svg { width: 56%; height: 56%; stroke-width: 1.65 }
+.portrait, .avatar-thumbnail { container-type: inline-size }
 .primary.add { border-radius: 6px; height: 36px; font-size: 13px }
 .identity { display: flex; align-items: flex-end; gap: 24px; min-height: clamp(188px, 13vw, 260px) }
 .portrait { width: clamp(120px, 9.5vw, 160px); aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 5px 5px 0 0 }
@@ -122,7 +129,7 @@ main.frame { padding-top: 24px }
   .brand img { width: 32px }
   .actions { gap: 12px }
   .add.primary { height: 34px; padding: 0 10px; gap: 5px; font-size: 12px }
-  .separator, .avatar svg, nav button svg, .toolbar .control svg:first-child { display: none }
+  .separator, .avatar > svg, nav button svg, .toolbar .control svg:first-child { display: none }
   .avatar-thumbnail { width: 31px }
   .header-art { bottom: 44px }
   .identity { min-height: 125px; gap: 12px }

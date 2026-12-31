@@ -27,8 +27,16 @@ Nunca pongas una clave secreta, `service_role`, contraseña o credencial privada
 
 ## Direcciones de retorno
 
-En **Authentication → URL Configuration** guarda la URL HTTPS de producción asignada por Vercel con barra final como **Site URL**. En **Redirect URLs** permite esa misma dirección y, para pruebas locales, `http://127.0.0.1:5173/`. Respeta las mayúsculas y la barra final. Retira la dirección de GitHub Pages cuando termine la migración. Evita comodines que autoricen otros sitios.
+En **Authentication → URL Configuration** la **Site URL** de GameLog es `https://gamelog-beta-six.vercel.app/`. En **Redirect URLs** permite esa misma dirección y, para pruebas locales, `http://127.0.0.1:5173/`. Respeta las mayúsculas y la barra final. Retira la dirección de GitHub Pages cuando termine la migración. Evita comodines que autoricen otros sitios.
 
 ## Correo
 
-Comprueba en **Authentication → Providers** que Email y la confirmación de direcciones estén activos. Para enviar confirmaciones y recuperación de contraseña a personas ajenas al equipo, configura [SMTP propio](https://supabase.com/docs/guides/auth/auth-smtp) en Supabase. El servicio de prueba limita destinatarios y frecuencia.
+Supabase gestiona la confirmación de cuentas y la recuperación de contraseñas. El [servicio de correo de prueba](https://supabase.com/docs/guides/auth/auth-smtp) limita los envíos a miembros del equipo. Si aparece `email_address_not_authorized`, revisa la configuración de SMTP.
+
+1. Verifica una dirección de envío con tu proveedor. Los destinatarios podrán verla.
+2. En **Authentication → Emails → SMTP Settings**, activa **Enable custom SMTP**. Escribe la dirección verificada en **Sender email address** y un nombre de remitente en **Sender name**.
+3. Introduce el servidor, puerto, usuario y clave SMTP del proveedor directamente en Supabase. Mantén las credenciales fuera de Git, Vite y Vercel. Desactiva el seguimiento de enlaces del proveedor para que los enlaces de un solo uso lleguen intactos.
+4. Guarda los cambios y comprueba que la confirmación por correo sigue activa en **Sign In / Providers**.
+5. Prueba **Crear cuenta** desde la web pública con una dirección de prueba que controles fuera del equipo. Abre el enlace en el mismo navegador y comprueba que vuelves a GameLog. Cierra la sesión y repite la prueba con **Olvidé mi contraseña**.
+
+Los cambios de SMTP se aplican en Supabase sin volver a desplegar la web.

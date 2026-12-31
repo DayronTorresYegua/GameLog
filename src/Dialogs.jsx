@@ -7,7 +7,7 @@ import { normalize, states, validDates } from './library.js'
 import { useCatalog, ResultCover, libraryLookup } from './useCatalog.jsx'
 import { Cover, Dialog, Popup, StateLabel } from './ui.jsx'
 import { ChevronDown } from 'lucide-react'
-import { CropEditor } from './ProfileImage.jsx'
+import { Avatar, CropEditor } from './ProfileImage.jsx'
 
 export function GameSearch({ games, initial, edit, select, close }) {
   const [query, setQuery] = useState(initial)
@@ -117,7 +117,7 @@ export function ProfileEditor({ remote, profile, close, save }) {
       <div className="profile-picture">
         {draft.avatar
           ? <CropEditor src={draft.avatar} label="foto de perfil" crop={draft.avatarCrop} onChange={value => change('avatarCrop', value)}/>
-          : <img className="default-avatar" src="./avatar.svg" alt="Foto de perfil"/>}
+          : <Avatar profile={draft}/>}
         <div className="photo-actions">
         <button type="button" className="secondary" disabled={busy} onClick={() => avatar.current.click()}>
           <ImagePlus size={17}/>Cambiar foto

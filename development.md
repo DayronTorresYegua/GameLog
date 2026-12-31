@@ -46,4 +46,4 @@ La prueba simula las respuestas HTTP de Supabase en Chrome y comprueba la copia 
 
 ## Recursos gráficos
 
-Las portadas proceden de Steam, LaunchBox, Twitch e IGDB. El logotipo y el avatar predeterminado son SVG propios.
+Las portadas proceden de Steam, LaunchBox, Twitch e IGDB. El logotipo es un SVG propio. El icono del mando procede de [Lucide](https://lucide.dev/icons/gamepad-2).

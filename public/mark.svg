@@ -1,15 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>GameLog</title>
-  <defs>
-    <linearGradient id="tide" x1="0" y1="0" x2=".8" y2="1">
-      <stop stop-color="#008fff"/>
-      <stop offset=".58" stop-color="#0643c8"/>
-      <stop offset="1" stop-color="#061c63"/>
-    </linearGradient>
-  </defs>
-  <circle cx="32" cy="32" r="29" fill="url(#tide)"/>
-  <path fill="#62f5ff" d="M3 32A29 29 0 0 1 47 7L42 11A25 25 0 0 0 3 32ZM61 32A29 29 0 0 1 17 57L22 53A25 25 0 0 0 61 32Z"/>
-  <path fill="#041947" d="M0 61 52 3 64 3 12 61Z"/>
-  <path fill="#48dcff" d="M0 61 18 41 9 59ZM64 3 45 24 55 5Z"/>
-  <path fill="white" transform="translate(6 0) skewX(-11)" d="M34 18H21C13 18 9 24 9 32S13 46 21 46H34V29H22V35H27V40H22C18 40 16 37 16 32S18 24 22 24H30ZM38 18H45V39H58L53 46H38Z"/>
+  <circle cx="32" cy="32" r="30" fill="#0b1622"/>
+  <path fill="#3db5ff" d="M2 32A30 30 0 0 1 49 7L44 12A26 26 0 0 0 2 32ZM62 32A30 30 0 0 1 15 57L20 52A26 26 0 0 0 62 32Z"/>
+  <path fill="#93acc4" d="M1 62 10 46 15 50ZM63 2 54 18 49 14Z"/>
+  <g transform="translate(6 0) skewX(-11)">
+    <path fill="#f7f7fa" d="M34 17H21C12 17 8 23 8 32S12 47 21 47H34V29H21V35H27V40H22C17 40 16 37 16 32S17 24 22 24H30Z"/>
+    <path fill="#3db5ff" d="M38 17H46V40H58L53 47H38Z"/>
+  </g>
 </svg>

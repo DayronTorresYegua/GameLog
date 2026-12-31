@@ -19,6 +19,9 @@ def respond(route):
         return route.fulfill(json={})
     if path == '/auth/v1/signup':
         assert params['redirect_to'] == [base]
+        if req.post_data_json['email'] == 'externo@example.com':
+            return route.fulfill(status=400, json={'code':'email_address_not_authorized',
+                'error_code':'email_address_not_authorized','message':'Email address not authorized'})
         return route.fulfill(json={'id': 'new', 'email': req.post_data_json['email']})
     if path == '/auth/v1/token':
         email = req.post_data_json['email']
@@ -70,6 +73,9 @@ with sync_playwright() as pw:
         return page
     desktop = new_page(1320)
     phone = new_page(390)
+    login(phone,'externo',True)
+    expect(phone.get_by_role('alert')).to_contain_text('El servicio de correo de GameLog')
+    btn(phone,'Cerrar').click()
     login(phone,'uno',True)
     expect(phone.get_by_text('Revisa tu correo',exact=False)).to_be_visible()
     btn(phone,'Cerrar').click()

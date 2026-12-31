@@ -1,6 +1,6 @@
 # Guía de GameLog
 
-[Volver al inicio](README.md)
+[Abrir GameLog](https://gamelog-beta-six.vercel.app/) · [Volver al inicio](README.md)
 
 ## Añadir tu primer juego
 
@@ -22,6 +22,8 @@ El catálogo proporciona título, año y género. Puedes elegir plataforma cuand
 ## Personalizar el perfil
 
 En **Editar perfil** puedes cambiar el nombre, la foto y el fondo. Arrastra cada imagen o usa las flechas del teclado para encuadrarla. Ajusta el zoom y pulsa **Guardar cambios**.
+
+Si quitas la foto, verás la inicial de tu nombre. Si también dejas el nombre en blanco, aparecerá un mando.
 
 ## Cuentas y sincronización
 

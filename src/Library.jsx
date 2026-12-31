@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import { states, number, sorts } from './library.js'
 import { Choice, Cover, Popup, Rating, StateLabel } from './ui.jsx'
-import { ProfileImage } from './ProfileImage.jsx'
+import { Avatar, ProfileImage } from './ProfileImage.jsx'
 
 const pages = {
   library: { name: 'Biblioteca', title: 'Mi biblioteca', icon: LibraryBig },
@@ -30,7 +30,7 @@ export function Header({ user, login, profile, editProfile, page, navigate, add,
         <button className="primary add" onClick={add}><Plus size={19} strokeWidth={2.5}/>Añadir juego</button>
         <div className="separator"/>
         <Popup label="Opciones de biblioteca" className="profile" align="right" buttonClass="avatar"
-          trigger={<><span className="avatar-thumbnail"><ProfileImage src={profile.avatar || './avatar.svg'} crop={profile.avatarCrop}/></span><ChevronDown size={16}/></>}>
+          trigger={<><span className="avatar-thumbnail"><Avatar profile={profile}/></span><ChevronDown size={16}/></>}>
           <div className="menu-heading"><strong>{profile.name || 'Mi perfil'}</strong><span>{user ? user.email : 'Perfil local de este navegador'}</span></div>
           <AccountButton user={user} login={login}/>
           <button onClick={editProfile}><UserRoundPen/>Editar perfil</button>
@@ -41,7 +41,7 @@ export function Header({ user, login, profile, editProfile, page, navigate, add,
       </div>
     </div>
     <div className="identity frame">
-      <div className="portrait"><ProfileImage src={profile.avatar || './avatar.svg'} crop={profile.avatarCrop}/></div>
+      <div className="portrait"><Avatar profile={profile}/></div>
       <h1>{profile.name || 'Mi perfil'}</h1>
       <button className="edit-profile" onClick={editProfile}><SquarePen size={15}/>Editar perfil</button>
     </div>

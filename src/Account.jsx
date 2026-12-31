@@ -40,6 +40,8 @@ const titles = {
 const errors = {
   invalid_credentials: 'El correo o la contraseña no son correctos.',
   email_not_confirmed: 'Confirma tu correo antes de iniciar sesión.',
+  email_address_invalid: 'Revisa la dirección de correo o utiliza otra.',
+  email_address_not_authorized: 'El servicio de correo de GameLog aún está en pruebas y no puede enviar enlaces a esta dirección.',
   weak_password: 'Prueba con una contraseña más larga y variada.',
   user_already_exists: 'Ya existe una cuenta con ese correo.',
   over_email_send_rate_limit: 'Espera un momento antes de solicitar otro correo.',
@@ -78,7 +80,10 @@ export function AccountDialog({ close, initial = 'login' }) {
         setSent('Revisa tu correo y abre el enlace en este navegador para continuar.')
       } else close()
     } catch (reason) {
-      setError(errors[reason.code] || 'No se pudo completar la solicitud. Comprueba los datos y la conexión.')
+      const emailFailure = (register || mode === 'reset') && reason.status >= 500
+      setError(errors[reason.code] || (emailFailure
+        ? 'No se pudo enviar el enlace. Vuelve a intentarlo más tarde.'
+        : 'No se pudo completar la solicitud. Comprueba los datos y la conexión.'))
     } finally { setBusy(false) }
   }
   return <Dialog title={titles[mode]} className="account edit-dialog" close={close}>

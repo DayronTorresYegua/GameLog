@@ -2,7 +2,7 @@
 
 GameLog es una biblioteca personal de videojuegos en español. Guarda los títulos que quieres jugar, lleva el seguimiento de tus partidas y consulta cuándo terminaste cada juego.
 
-[Guía de uso](guide.md) · [Desarrollo y catálogo](development.md) · [Cuentas](supabase.md)
+[Abrir GameLog](https://gamelog-beta-six.vercel.app/) · [Guía de uso](guide.md) · [Desarrollo y catálogo](development.md) · [Cuentas](supabase.md)
 
 ## Empieza tu colección
 

@@ -74,7 +74,7 @@ dialog[open] { animation: fade .16s ease-out }
 .profile-editor { width: min(94vw, 590px) }
 .photo-actions, .background-label, .choose-image span { display: flex; align-items: center; gap: 10px }
 .profile-picture { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 18px; margin-bottom: 16px }
-.profile-picture .default-avatar { width: 72px; border-radius: 8px; image-rendering: pixelated }
+.profile-picture .default-avatar { width: 72px; border-radius: 8px; font-size: 34px }
 .photo-actions { flex-wrap: wrap }
 .crop-tip { font-size: 13px; color: var(--muted); margin: -5px 0 15px }
 .crop-avatar { display: contents }

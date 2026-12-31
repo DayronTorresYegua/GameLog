@@ -1,8 +1,16 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { RotateCcw, ZoomIn } from 'lucide-react'
+import { Gamepad2, RotateCcw, ZoomIn } from 'lucide-react'
 
 const centered = { x: .5, y: .5, zoom: 1 }
 const limit = n => Math.min(1, Math.max(0, n))
+
+export function Avatar({ profile }) {
+  if (profile.avatar) return <ProfileImage src={profile.avatar} crop={profile.avatarCrop}/>
+  const initial = profile.name?.normalize().match(/[\p{L}\p{N}]/u)?.[0]
+  return <span className="default-avatar" aria-hidden="true">
+    {initial ? initial.toLocaleUpperCase('es') : <Gamepad2/>}
+  </span>
+}
 
 // Share the same proportional crop in the editor, header and miniature.
 export function ProfileImage({ src, crop = centered, alt = '' }) {
