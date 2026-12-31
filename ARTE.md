@@ -20,14 +20,3 @@
 | Portadas personalizadas | Se guardan con la ficha y se incluyen en la [copia JSON](guide.md#exportar-e-importar-una-copia). |
 
 Si falta una portada o falla la descarga, [Cover](src/ui.jsx) muestra un mando y el título del juego.
-
-## Fondo de una versión anterior
-
-[La ilustración del valle](public/valley.png) se conserva como recurso histórico. La aplicación ya no la carga por defecto. Se generó con la herramienta integrada `image_gen`.
-
-<details>
-<summary>Ver el texto original de generación</summary>
-
-> Use case: stylized-concept. Original panoramic 16-bit pixel art landscape for an adventure game website. Ultra-wide edge-to-edge 3072×1024, 3:1 aspect ratio. A cinematic, Japanese pixel art sunset, epic but peaceful and wistful. Chunky, sharply defined individual pixels like a masterfully hand-drawn game background upscaled by nearest neighbor, crisp stepped contours, flat limited palette, atmospheric depth, no antialiasing. Deep charcoal and dark plum foreground, layered vermilion and red-coral mountain ridgelines receding toward blazing tangerine and apricot skies, pale creamy yellow disk of the sun. Asymmetrical composition. At x=80%, a single tiny original adventurer seen from behind in silhouette, windswept red scarf flying to the right, stands atop the tip of a rugged rocky cliff gazing out at the sunset. Place the adventurer's head at y=40% and feet at y=61% of the image height. At x=62%, a big round setting sun centered at y=47% with diameter 26% of canvas height over a distant horizon at y=55%. A glittering winding river reflecting the golden sunlight snakes through the valley below. Sparse horizontal pixel clouds, tiny flying birds. Deep black pine tree silhouettes framing the right and left edges. The entire left 35% should be extremely dark, an expanse of shadowed pines and mountain silhouettes, quiet negative space. IMPORTANT: All key subjects, especially the whole traveler and the whole sun, must fit in the narrow central horizontal band from 31% to 69% of image height, because this will ultimately crop to a 6:1 banner. Extend the tall sky above and deep shadowed valley below this strip, fully painted, no borders. No lettering, no typography, no text, no interface, no logos, no watermark.
-
-</details>
