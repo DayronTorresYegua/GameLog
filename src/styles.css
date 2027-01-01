@@ -34,6 +34,11 @@ h2 { font-size: 22px; font-weight: 750; word-spacing: .05em; letter-spacing: -.0
 ::selection { color: #fff; background: #ad4827 }
 .frame { width: min(89%, 1320px); margin-inline: auto }
 main.frame { padding: 28px 0 52px }
+.site-footer { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 22px 0 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted) }
+.site-footer strong { margin-right: auto }
+.site-footer a { color: var(--soft); text-underline-offset: 4px }
+.site-footer a:hover { color: var(--accent) }
+.empty p { max-width: 48ch; margin-inline: auto }
 .site-header { border-bottom: 1px solid var(--line); background: var(--bg) }
 .header-inner, nav, .actions, .tab, .search-field, .view-switch,
 .game-meta, .rating, .rank, .stat-panel h2, .toast, .menu button { display: flex; align-items: center }

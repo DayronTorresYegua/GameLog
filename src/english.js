@@ -105,7 +105,7 @@ export default {
   'Tu biblioteca está vacía': 'Your library is empty',
   'Prueba con otro título o cambia los filtros.': 'Try another title or change the filters.',
   'Pulsa el corazón de un juego para verlo aquí.': 'Select the heart on a game to see it here.',
-  'Añade tu primer juego para empezar a organizar tu lista.': 'Add your first game to start organizing your collection.',
+  'Añade un videojuego para seguir tu progreso, guardar notas y puntuarlo. Puedes empezar sin cuenta.': 'Add a game to track your progress, take notes and rate it. You can start without an account.',
   'Ver biblioteca': 'View library',
   'Añadir mi primer juego': 'Add my first game',
   'Buscar juego': 'Search games',
@@ -245,5 +245,6 @@ export default {
   'Hay fichas duplicadas. Revisa los títulos.': 'Duplicate games found. Check the titles.',
   'La copia supera 10.000 juegos. Consulta la guía de migración.': 'The backup exceeds 10,000 games. See the migration guide.',
   'La copia no contiene juegos personales.': 'The backup contains no personal games.',
-  'Organiza tus videojuegos por estado, registra tus partidas y puntúa tus favoritos en MyGameJourney.': 'Organize your games by status, track your progress and rate your favorites in MyGameJourney.',
+  'MyGameJourney · Organiza tu colección de videojuegos': 'MyGameJourney · Video game tracker and backlog manager',
+  'Crea tu lista de videojuegos pendientes, jugados y completados. Guarda notas, fechas y puntuaciones, y consulta tus estadísticas. Empieza sin crear una cuenta.': 'Track your video game backlog, games you’ve played and games you’ve finished. Save notes, dates and ratings, and see your stats. Start without an account.',
 }

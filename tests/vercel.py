@@ -35,7 +35,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), StaticSite) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     os.environ['GAMELOG_URL'] = f'http://127.0.0.1:{server.server_port}/'
     try:
-        paths = ['tests/security.py']
+        paths = ['tests/seo.py', 'tests/security.py']
         if '--security' not in sys.argv:
             paths.extend(['tests/explore.py', 'tests/flows.py', 'tests/profile.py', 'tests/catalog.py'])
         for path in (['tests/accounts.py'] if accounts else paths):

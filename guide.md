@@ -30,7 +30,7 @@ Desde la cabecera, abre **Añadir juego → Añadir manualmente**. Revisa el tí
 | Color | Estado |
 | --- | --- |
 | Verde | Jugando |
-| Cian | Jugado |
+| Rosa | Jugado |
 | Azul | Completado |
 | Morado | Por jugar |
 | Amarillo | En pausa |

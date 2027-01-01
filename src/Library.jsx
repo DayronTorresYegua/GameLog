@@ -53,7 +53,7 @@ export function Header({ user, login, profile, editProfile, page, navigate, add,
     </div>
     <div className="identity frame">
       <div className="portrait"><Avatar profile={profile}/></div>
-      <h1>{profile.name || t('Mi perfil')}</h1>
+      <h1>{profile.name || t('Mi biblioteca')}</h1>
       <button className="edit-profile" onClick={editProfile}><SquarePen size={15}/>{t('Editar perfil')}</button>
     </div>
     <div className="section-bar">
@@ -212,7 +212,7 @@ export function Empty({ filtered, favorites, reset, add }) {
   return <div className="empty">
     <Icon size={35}/>
     <h2>{filtered ? t('No hay coincidencias') : favorites ? t('Aún no tienes favoritos') : t('Tu biblioteca está vacía')}</h2>
-    <p>{filtered ? t('Prueba con otro título o cambia los filtros.') : favorites ? t('Pulsa el corazón de un juego para verlo aquí.') : t('Añade tu primer juego para empezar a organizar tu lista.')}</p>
+    <p>{filtered ? t('Prueba con otro título o cambia los filtros.') : favorites ? t('Pulsa el corazón de un juego para verlo aquí.') : t('Añade un videojuego para seguir tu progreso, guardar notas y puntuarlo. Puedes empezar sin cuenta.')}</p>
     <button className="secondary" onClick={filtered || favorites ? reset : add}>
       {filtered ? t('Limpiar filtros') : favorites ? t('Ver biblioteca') : t('Añadir mi primer juego')}
     </button>

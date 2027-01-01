@@ -37,7 +37,8 @@ def check_language(browser):
         page.set_default_timeout(5000)
         page.goto(BASE, wait_until='networkidle')
         spanish = locale == 'es-MX'
-        expect(page).to_have_title(('Mi biblioteca' if spanish else 'My library') + ' · MyGameJourney')
+        spanish_title = 'MyGameJourney · Organiza tu colección de videojuegos'
+        expect(page).to_have_title(spanish_title if spanish else 'MyGameJourney · Video game tracker and backlog manager')
         expect(page.locator('html')).to_have_attribute('lang', 'es' if spanish else 'en')
         page.get_by_role('button', name='Opciones de biblioteca' if spanish else 'Library options').click()
         picker = page.get_by_label('Idioma' if spanish else 'Language')
@@ -57,7 +58,7 @@ def check_language(browser):
         expect(page.get_by_label('Buscar en mi biblioteca')).to_have_value('Carpeta')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.reload(wait_until='networkidle')
-        expect(page).to_have_title('Mi biblioteca · MyGameJourney')
+        expect(page).to_have_title(spanish_title)
         page.get_by_role('button', name='Opciones de biblioteca').click()
         expect(page.get_by_label('Idioma')).to_have_value('es')
         page.close()

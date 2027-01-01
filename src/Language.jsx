@@ -44,7 +44,7 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = language
-    document.querySelector('meta[name="description"]').content = value.t('Organiza tus videojuegos por estado, registra tus partidas y puntúa tus favoritos en MyGameJourney.')
+    document.querySelector('meta[name="description"]').content = value.t('Crea tu lista de videojuegos pendientes, jugados y completados. Guarda notas, fechas y puntuaciones, y consulta tus estadísticas. Empieza sin crear una cuenta.')
   }, [language, value])
 
   return <Language.Provider value={value}>{children}</Language.Provider>

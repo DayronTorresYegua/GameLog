@@ -37,7 +37,8 @@ function Library({ user }) {
   }, [notice])
 
   useEffect(() => {
-    document.title = ({ library: t('Mi biblioteca'), explore: t('Explorar juegos'), favorites: t('Mis favoritos'), stats: t('Estadísticas') })[page] + ' · MyGameJourney'
+    const section = { explore: 'Explorar juegos', favorites: 'Mis favoritos', stats: 'Estadísticas' }[page]
+    document.title = section ? t(section) + ' · MyGameJourney' : t('MyGameJourney · Organiza tu colección de videojuegos')
   }, [page, t])
 
   function navigate(next) {

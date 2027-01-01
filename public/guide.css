@@ -1,0 +1,12 @@
+body { margin: auto; width: min(90%, 720px); background: #0b1622; color: #c2d6e8; font: 1.05rem/1.7 system-ui, sans-serif }
+header, header a { display: flex; align-items: center; gap: .6rem }
+header { justify-content: space-between; padding: 1.3rem 0; border-bottom: 1px solid #2a4156 }
+header a:first-child { font-weight: 750; color: white; text-decoration: none }
+main { margin: 3rem auto 5rem }
+h1, h2, strong { color: #f7f7fa }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -.04em }
+h2 { margin: 2em 0 .4em; font-size: 1.4rem; line-height: 1.3 }
+a { color: #69c5ff; text-underline-offset: .25em }
+a:hover { color: white }
+.start { display: inline-block; padding: .6rem 1rem; border-radius: .5rem; background: #3db5ff; color: #061828; font-weight: 700; text-decoration: none }
+.start:hover { background: #87d1ff; color: #061828 }

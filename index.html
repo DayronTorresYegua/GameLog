@@ -4,12 +4,59 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1622" />
-    <meta name="description" content="Organiza tus videojuegos por estado, registra tus partidas y puntúa tus favoritos en MyGameJourney." />
+    <title>MyGameJourney · Organiza tu colección de videojuegos</title>
+    <meta name="description" content="Crea tu lista de videojuegos pendientes, jugados y completados. Guarda notas, fechas y puntuaciones, y consulta tus estadísticas. Empieza sin crear una cuenta." />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-    <title>Mi biblioteca · MyGameJourney</title>
+    <link rel="canonical" href="https://mygamejourney.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MyGameJourney" />
+    <meta property="og:url" content="https://mygamejourney.vercel.app/" />
+    <meta property="og:title" content="MyGameJourney · Organiza tu colección de videojuegos" />
+    <meta property="og:description" content="Crea tu lista de videojuegos pendientes, jugados y completados. Guarda notas, fechas y puntuaciones, y consulta tus estadísticas. Empieza sin crear una cuenta." />
+    <meta property="og:image" content="https://mygamejourney.vercel.app/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MyGameJourney" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://mygamejourney.vercel.app/#site",
+            "name": "MyGameJourney",
+            "url": "https://mygamejourney.vercel.app/",
+            "inLanguage": ["es", "en"]
+          },
+          {
+            "@type": "WebApplication",
+            "name": "MyGameJourney",
+            "url": "https://mygamejourney.vercel.app/",
+            "image": "https://mygamejourney.vercel.app/preview.png",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Any",
+            "inLanguage": ["es", "en"],
+            "isPartOf": { "@id": "https://mygamejourney.vercel.app/#site" },
+            "description": "Biblioteca personal para clasificar videojuegos, anotar partidas y consultar estadísticas."
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="frame">
+        <h1>MyGameJourney · Tu biblioteca de videojuegos</h1>
+        <p>Organiza los juegos que quieres probar, los que estás jugando y los que ya completaste. Guarda tus puntuaciones, fechas y notas para recordar dónde lo dejaste.</p>
+        <noscript>Activa JavaScript para usar la biblioteca. Puedes consultar las guías sin JavaScript.</noscript>
+      </main>
+    </div>
+    <footer class="frame site-footer">
+      <strong>MyGameJourney</strong>
+      <a href="/guia.html" lang="es" hreflang="es">Cómo organizar tus videojuegos</a>
+      <a href="/guide.html" lang="en" hreflang="en">How to track your games</a>
+    </footer>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
