@@ -2,7 +2,7 @@
 
 [Inicio](README.md) · [Guía de uso](guide.md#cuentas-y-sincronización) · [Desarrollo](development.md)
 
-GameLog funciona en modo local sin una cuenta. Para sincronizar juegos y perfiles entre dispositivos, conecta un proyecto de Supabase con autenticación por correo y contraseña.
+MyGameJourney funciona en modo local sin una cuenta. Para sincronizar juegos y perfiles entre dispositivos, conecta un proyecto de Supabase con autenticación por correo y contraseña.
 
 ## Cliente web
 

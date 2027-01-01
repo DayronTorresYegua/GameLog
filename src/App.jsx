@@ -1,3 +1,4 @@
+import { useLanguage } from './Language.jsx'
 import { useState, useEffect, useRef } from 'react'
 import { CircleCheck, CircleAlert, X } from 'lucide-react'
 import { LibraryConflict } from './storage.js'
@@ -16,6 +17,7 @@ export default function App() {
 }
 
 function Library({ user }) {
+  const { t, language } = useLanguage()
   const [page, setPage] = useState('library')
   const [view, setView] = useState(() => {
     try { return localStorage.getItem('gamelog:layout') === 'grid' ? 'grid' : 'list' }
@@ -35,8 +37,8 @@ function Library({ user }) {
   }, [notice])
 
   useEffect(() => {
-    document.title = ({ library: 'Mi biblioteca', explore: 'Explorar juegos', favorites: 'Mis favoritos', stats: 'Estadísticas' })[page] + ' · GameLog'
-  }, [page])
+    document.title = ({ library: t('Mi biblioteca'), explore: t('Explorar juegos'), favorites: t('Mis favoritos'), stats: t('Estadísticas') })[page] + ' · MyGameJourney'
+  }, [page, t])
 
   function navigate(next) {
     setPage(next)
@@ -53,7 +55,7 @@ function Library({ user }) {
   async function saveProfile(data) {
     await changeProfile(data)
     close()
-    setNotice({ message: 'Perfil actualizado' })
+    setNotice({ message: t('Perfil actualizado') })
   }
   function add() { setDialog({ kind: 'search', query: filters.query.trim().slice(0, 120) }) }
   function edit(game) { setDialog({ kind: 'edit', game }) }
@@ -70,14 +72,14 @@ function Library({ user }) {
       if (change.replace && reason.recent) {
         const { games, revision } = reason.recent
         setDialog({ ...dialog, expected: revision, recent: games,
-          error: 'La biblioteca cambió en otra pestaña. Revisa la versión actual antes de volver a confirmar.' })
+          error: t('La biblioteca cambió en otra pestaña. Revisa la versión actual antes de volver a confirmar.') })
         return
       }
       const error = reason instanceof InvalidData ? reason.message : reason instanceof LibraryConflict
-        ? user ? 'Tu biblioteca cambió en otro dispositivo. Cierra esta ventana para actualizarla.'
-          : reason.message || 'Este juego ha cambiado en otra pestaña. Vuelve a abrir la ficha para ver los últimos cambios.'
-        : user ? 'No se pudo guardar en la nube. Comprueba tu conexión e inténtalo otra vez.'
-          : 'No se pudo guardar. Comprueba el espacio disponible en el navegador.'
+        ? user ? t('Tu biblioteca cambió en otro dispositivo. Cierra esta ventana para actualizarla.')
+          : reason.message || t('Este juego ha cambiado en otra pestaña. Vuelve a abrir la ficha para ver los últimos cambios.')
+        : user ? t('No se pudo guardar en la nube. Comprueba tu conexión e inténtalo otra vez.')
+          : t('No se pudo guardar. Comprueba el espacio disponible en el navegador.')
       if (user && !dialog && reason instanceof LibraryConflict) reload()
       if (dialog) setDialog({ ...dialog, error })
       else setNotice({ message: error, error: true })
@@ -87,8 +89,8 @@ function Library({ user }) {
   function update(game, data) {
     const saved = { ...game, ...data, updated: Math.max(Date.now(), game.updated + 1) }
     const message = 'favorite' in data
-      ? (data.favorite ? 'Añadido a favoritos' : 'Quitado de favoritos')
-      : 'Estado actualizado'
+      ? (data.favorite ? t('Añadido a favoritos') : t('Quitado de favoritos'))
+      : t('Estado actualizado')
     commit({ put: [saved], previous: game }, message)
   }
 
@@ -96,7 +98,7 @@ function Library({ user }) {
     const isNew = dialog.kind === 'new'
     const saved = { ...game, updated: isNew ? Date.now() : Math.max(Date.now(), dialog.game.updated + 1) }
     const change = { put: [saved], previous: isNew ? undefined : dialog.game }
-    commit(change, isNew ? 'Juego añadido a tu biblioteca' : 'Cambios guardados', isNew && page !== 'explore')
+    commit(change, isNew ? t('Juego añadido a tu biblioteca') : t('Cambios guardados'), isNew && page !== 'explore')
   }
 
   async function restore(event) {
@@ -108,7 +110,7 @@ function Library({ user }) {
       const { games: imported, changes } = prepareBackup(await file.text())
       setDialog({ kind: 'import', imported, changes, expected: gameRevision })
     } catch (error) {
-      setNotice({ error: true, message: error instanceof InvalidData ? error.message : 'Archivo no válido. Elige una copia JSON de GameLog.' })
+      setNotice({ error: true, message: error instanceof InvalidData ? error.message : t('Archivo no válido. Elige una copia JSON de MyGameJourney.') })
     }
   }
 
@@ -119,43 +121,42 @@ function Library({ user }) {
     }
   }
   const recovery = invalidRow && <div className="sync-banner" role="alert">
-    La versión de la nube es incompatible. Se muestran solo datos verificados en modo de lectura.
-    <button onClick={() => downloadJSON(JSON.stringify(invalidRow), 'GameLog-recuperacion')}>Descargar datos originales</button>
-    <button onClick={reload}>Reintentar</button>
+    {t('La versión de la nube es incompatible. Se muestran solo datos verificados en modo de lectura.')}
+    <button onClick={() => downloadJSON(JSON.stringify(invalidRow), 'MyGameJourney-recuperacion')}>{t('Descargar datos originales')}</button>
+    <button onClick={reload}>{t('Reintentar')}</button>
   </div>
   if (loadError && !games) return <div className="empty">
-    <CircleAlert/><h2>No se pudo abrir la biblioteca</h2>
-    <p>{user ? 'Comprueba la conexión y la configuración de Supabase.' : 'Cierra otras pestañas de GameLog y permite guardar datos en el navegador.'}</p>
+    <CircleAlert/><h2>{t('No se pudo abrir la biblioteca')}</h2>
+    <p>{user ? t('Comprueba la conexión y la configuración de Supabase.') : t('Cierra otras pestañas de MyGameJourney y permite guardar datos en el navegador.')}</p>
     {user && <AccountButton user={user}/>}
-    <button className="secondary" onClick={() => window.location.reload()}>Volver a intentar</button>
+    <button className="secondary" onClick={() => window.location.reload()}>{t('Volver a intentar')}</button>
   </div>
-  if (!games) return <div className="loading" role="status">Abriendo biblioteca…</div>
+  if (!games) return <div className="loading" role="status">{t('Abriendo biblioteca…')}</div>
 
   const favorites = page === 'favorites'
   const source = favorites ? games.filter(g => g.favorite) : games
-  const shown = filterAndSort(source, filters)
+  const shown = filterAndSort(source, filters, language)
   const confirmations = {
     recover: {
-      title: 'Recuperar datos originales', button: 'Descargar originales', danger: false,
-      text: 'Puedes guardar los datos originales para revisarlos con la guía de migración. La biblioteca se conservará.',
-      act: () => { downloadJSON(JSON.stringify({ version: 1, games }), 'GameLog-recuperacion'); close() },
+      title: t('Recuperar datos originales'), button: t('Descargar originales'), danger: false,
+      text: t('Puedes guardar los datos originales para revisarlos con la guía de migración. La biblioteca se conservará.'),
+      act: () => { downloadJSON(JSON.stringify({ version: 1, games }), 'MyGameJourney-recuperacion'); close() },
     },
     copy: {
-      title: 'Copiar a mi cuenta',
-      text: 'Se copiarán tu perfil local y ' + (copy?.games.length || 0) + ' juegos a ' + user?.email +
-        '. Los datos originales se conservarán en este navegador.',
-      button: 'Copiar a mi cuenta', danger: false,
-      act: () => commit('copy', 'Biblioteca y perfil copiados', true),
+      title: t('Copiar a mi cuenta'),
+      text: t('Se copiarán tu perfil local y {count} juegos a {email}. Los datos originales se conservarán en este navegador.', { count: copy?.games.length || 0, email: user?.email }),
+      button: t('Copiar a mi cuenta'), danger: false,
+      act: () => commit('copy', t('Biblioteca y perfil copiados'), true),
     },
     delete: {
-      title: 'Quitar juego', button: 'Quitar juego',
-      text: '¿Quieres quitar «' + dialog?.game?.title + '» de tu biblioteca? También se borrarán las fechas, la puntuación y las notas de este juego.',
-      act: () => commit({ remove: [dialog.game] }, 'Juego eliminado de tu biblioteca'),
+      title: t('Quitar juego'), button: t('Quitar juego'),
+      text: t('¿Quieres quitar «{title}» de tu biblioteca? También se borrarán las fechas, la puntuación y las notas de este juego.', { title: dialog?.game?.title }),
+      act: () => commit({ remove: [dialog.game] }, t('Juego eliminado de tu biblioteca')),
     },
     import: {
-      title: 'Importar biblioteca', button: 'Reemplazar biblioteca',
-      text: 'Esta copia contiene ' + dialog?.imported?.length + ' juegos. Se reemplazará toda la biblioteca actual. Esta acción no se puede deshacer.',
-      act: () => commit({ put: dialog.imported, replace: true, expected: dialog.expected }, 'Biblioteca importada', true),
+      title: t('Importar biblioteca'), button: t('Reemplazar biblioteca'),
+      text: t('Esta copia contiene {count} juegos. Se reemplazará toda la biblioteca actual. Esta acción no se puede deshacer.', { count: dialog?.imported?.length }),
+      act: () => commit({ put: dialog.imported, replace: true, expected: dialog.expected }, t('Biblioteca importada'), true),
     },
   }
 
@@ -165,13 +166,13 @@ function Library({ user }) {
     <input type="file" accept=".json,application/json" hidden ref={importInput} onChange={restore}/>
     <main className="frame">
       {recovery || loadError && <div className="sync-banner" role="alert">
-        No se pudieron actualizar los datos. <button onClick={reload}>Reintentar</button>
+        {t('No se pudieron actualizar los datos.')} <button onClick={reload}>{t('Reintentar')}</button>
       </div>}
       {copy && <div className="sync-banner">
-        Hay datos de GameLog guardados en este navegador.
-        <button onClick={() => setDialog({ kind: 'copy' })}>Copiar a mi cuenta</button>
+        {t('Hay datos de MyGameJourney guardados en este navegador.')}
+        <button onClick={() => setDialog({ kind: 'copy' })}>{t('Copiar a mi cuenta')}</button>
       </div>}
-      {saving && <div className="loading-save" role="status">Guardando…</div>}
+      {saving && <div className="loading-save" role="status">{t('Guardando…')}</div>}
       {page === 'explore' ? <Explore games={games} edit={edit}
         select={game => setDialog({ kind: 'new', game, exploring: true })}/>
         : page === 'stats' ? <Statistics games={games} edit={edit} add={add}/> : <div className="library-body">
@@ -182,7 +183,7 @@ function Library({ user }) {
             try { localStorage.setItem('gamelog:layout', next) } catch { /* Keep the in-memory layout. */ }
           }}>
         {filters.query.trim() && <button className="catalog-link" onClick={add}>
-          Buscar «{filters.query.trim()}» en el catálogo de juegos
+          {t('Buscar «{query}» en el catálogo de juegos', { query: filters.query.trim() })}
         </button>}
         {!shown.length && <Empty filtered={!!source.length} favorites={favorites} add={add}
           reset={() => source.length ? setFilters(defaults) : navigate('library')}/>}
@@ -202,8 +203,8 @@ function Library({ user }) {
     {confirmations[dialog?.kind] && <Confirm close={dialog.fromEditor ? () => edit(dialog.game) : close}
       changes={dialog.changes} recent={dialog.recent} error={dialog.error} {...confirmations[dialog.kind]}/>}
     {notice && <div role="status" className={'toast' + (notice.error ? ' error' : '')}>
-      {notice.error ? <CircleAlert/> : <CircleCheck/>}<span>{notice.message}</span>
-      <button onClick={() => setNotice(null)} aria-label="Cerrar aviso"><X size={16}/></button>
+      {notice.error ? <CircleAlert/> : <CircleCheck/>}<span>{t(notice.message)}</span>
+      <button onClick={() => setNotice(null)} aria-label={t('Cerrar aviso')}><X size={16}/></button>
     </div>}
   </>
 }

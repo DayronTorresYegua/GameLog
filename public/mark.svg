@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>GameLog</title>
+  <title>MyGameJourney</title>
   <circle cx="32" cy="32" r="30" fill="#0b1622"/>
   <path fill="#3db5ff" d="M2 32A30 30 0 0 1 49 7L44 12A26 26 0 0 0 2 32ZM62 32A30 30 0 0 1 15 57L20 52A26 26 0 0 0 62 32Z"/>
   <path fill="#93acc4" d="M1 62 10 46 15 50ZM63 2 54 18 49 14Z"/>
   <g transform="translate(6 0) skewX(-11)">
-    <path fill="#f7f7fa" d="M34 17H21C12 17 8 23 8 32S12 47 21 47H34V29H21V35H27V40H22C17 40 16 37 16 32S17 24 22 24H30Z"/>
-    <path fill="#3db5ff" d="M38 17H46V40H58L53 47H38Z"/>
+    <path fill="#f7f7fa" d="M8 47V17H16L23 30 30 17H38V47H31V30L23 43 15 30V47Z"/>
+    <path fill="#3db5ff" d="M41 17H56V36Q56 47 45 47H41V40H45Q49 40 49 36V24H41Z"/>
   </g>
 </svg>

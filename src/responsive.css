@@ -2,6 +2,7 @@
   position: relative; isolation: isolate; background: linear-gradient(110deg, #162e47, #203b56 56%, #162a41) center 42% / cover;
   border: 0;
 }
+.site-header:has(.profile .menu) { z-index: 21 }
 .site-header::before, .site-header::after { content: ''; position: absolute; inset: 0; z-index: -1 }
 .site-header::before { background: linear-gradient(0deg,#060d1ae6 9%,transparent 66%) }
 .site-header::after { height: 68px; background: #101227bb }
@@ -124,6 +125,7 @@ main.frame { padding-top: 24px }
 }
 @media (max-width: 570px) {
   .site-header::after, .header-inner { height: 60px }
+  .header-inner { gap: 6px }
   .profile .menu { max-height: 75vh }
   .brand { font-size: 19px; gap: 6px }
   .brand img { width: 32px }
@@ -148,6 +150,7 @@ main.frame { padding-top: 24px }
   .row-head span:last-child { display: none }
   .row-head span:nth-child(2) { font-size: 0 }
   .row-head span:nth-child(2)::after { content: 'Nota'; font-size: 12px }
+  :lang(en).row-head span:nth-child(2)::after { content: 'Rating' }
   .rows .poster { height: 38px }
   .rows .game-title, .row-head span:first-child { padding: 0 8px; font-size: 13px }
   .rows .game-title { align-self: end; line-height: 20px }
@@ -160,6 +163,10 @@ main.frame { padding-top: 24px }
   .grid .poster { margin-bottom: 7px }
   .grid .game-meta { font-size: 11.5px; gap: 5px }
   .heart { bottom: 8px; right: 8px; width: 27px; height: 26px }
+}
+@media (max-width: 390px) {
+  .add.primary { width: 36px; padding: 0 }
+  .add.primary span { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; animation: none !important }

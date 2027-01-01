@@ -8,7 +8,7 @@ if (!source || !target || (option && option !== '--omit-images')) {
 }
 if (statSync(source).size > 256 * MiB) throw new Error('La herramienta admite hasta 256 MiB.')
 const input = JSON.parse(readFileSync(source, 'utf8'))
-if (input.version !== 1 || !Array.isArray(input.games)) throw new Error('Se necesita una copia de GameLog v1.')
+if (input.version !== 1 || !Array.isArray(input.games)) throw new Error('Se necesita una copia de MyGameJourney v1.')
 let omitted = 0
 for (const game of input.games) {
   if (option && typeof game?.cover === 'string' && game.cover.startsWith('data:image/')) {

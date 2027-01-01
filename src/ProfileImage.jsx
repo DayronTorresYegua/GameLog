@@ -1,3 +1,4 @@
+import { useLanguage } from './Language.jsx'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Gamepad2, RotateCcw, ZoomIn } from 'lucide-react'
 
@@ -5,10 +6,11 @@ const centered = { x: .5, y: .5, zoom: 1 }
 const limit = n => Math.min(1, Math.max(0, n))
 
 export function Avatar({ profile }) {
+  const { language } = useLanguage()
   if (profile.avatar) return <ProfileImage src={profile.avatar} crop={profile.avatarCrop}/>
   const initial = profile.name?.normalize().match(/[\p{L}\p{N}]/u)?.[0]
   return <span className="default-avatar" aria-hidden="true">
-    {initial ? initial.toLocaleUpperCase('es') : <Gamepad2/>}
+    {initial ? initial.toLocaleUpperCase(language) : <Gamepad2/>}
   </span>
 }
 
@@ -20,6 +22,7 @@ export function ProfileImage({ src, crop = centered, alt = '' }) {
 }
 
 export function CropEditor({ src, label, banner = false, crop = centered, onChange }) {
+  const { t } = useLanguage()
   const frame = useRef(null)
   const drag = useRef(null)
   const [aspect, setAspect] = useState(banner ? 5 : 1)
@@ -79,7 +82,7 @@ export function CropEditor({ src, label, banner = false, crop = centered, onChan
 
   return <div className={'crop-editor ' + (banner ? 'crop-background' : 'crop-avatar')}>
     <div className="crop-frame" style={{ aspectRatio: aspect }} ref={frame} tabIndex={0}
-      role="group" aria-label={'Mover ' + label + ' con las flechas o arrastrando'}
+      role="group" aria-label={t('Mover ') + label + t(' con las flechas o arrastrando')}
       onKeyDown={arrow} onPointerDown={start} onPointerMove={move}
       onLostPointerCapture={() => { drag.current = null }}>
       <ProfileImage src={src} crop={crop} alt={label}/>
@@ -87,11 +90,11 @@ export function CropEditor({ src, label, banner = false, crop = centered, onChan
     <div className="crop-tools">
       <ZoomIn size={17}/>
       <input type="range" min="1" max="4" step="0.01" value={crop.zoom}
-        aria-label={'Zoom de ' + label} aria-valuetext={Math.round(crop.zoom * 100) + '%'}
+        aria-label={t('Zoom de ') + label} aria-valuetext={Math.round(crop.zoom * 100) + '%'}
         onChange={event => zoomTo(Number(event.target.value))}/>
       <span>{Math.round(crop.zoom * 100)}%</span>
-      <button type="button" className="icon-btn" title="Restablecer encuadre"
-        aria-label={'Restablecer ' + label} onClick={() => onChange(centered)}><RotateCcw size={16}/></button>
+      <button type="button" className="icon-btn" title={t('Restablecer encuadre')}
+        aria-label={t('Restablecer ') + label} onClick={() => onChange(centered)}><RotateCcw size={16}/></button>
     </div>
   </div>
 }

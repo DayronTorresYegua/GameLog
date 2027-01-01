@@ -1,8 +1,8 @@
-# <img src="public/mark.svg" alt="" width="36" height="36"> GameLog
+# <img src="public/mark.svg" alt="" width="36" height="36"> MyGameJourney
 
-GameLog es una biblioteca personal de videojuegos en español. Reúne lo que estás jugando, lo que ya terminaste y lo que quieres probar. Puedes empezar sin crear una cuenta.
+MyGameJourney es una biblioteca personal de videojuegos en español e inglés. Reúne lo que estás jugando, lo que ya terminaste y lo que quieres probar. Puedes empezar sin crear una cuenta.
 
-**[Abrir GameLog](https://gamelog-app.vercel.app/)** · [Guía de uso](guide.md)
+**[Abrir MyGameJourney](https://mygamejourney.vercel.app/)** · [Guía de uso](guide.md)
 
 ## Tu primer juego
 

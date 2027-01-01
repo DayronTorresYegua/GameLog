@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
   let { VITE_SUPABASE_URL: url, VITE_SUPABASE_PUBLISHABLE_KEY: key } = loadEnv(mode, process.cwd(), 'VITE_')
   // Public client configuration for the official production deployment only.
   const officialRepo = process.env.VERCEL_GIT_REPO_OWNER?.toLowerCase() === 'dayrontorresyegua' &&
-    process.env.VERCEL_GIT_REPO_SLUG?.toLowerCase() === 'gamelog'
+    process.env.VERCEL_GIT_REPO_SLUG?.toLowerCase() === 'mygamejourney'
   const official = mode === 'vercel' && process.env.VERCEL_ENV === 'production' &&
     (officialRepo || process.env.VERCEL_PROJECT_ID === 'prj_3TPThkSwRhRDPbwWjRMIlivD2aAL')
   if (official && !url && !key) {

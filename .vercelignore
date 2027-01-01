@@ -8,6 +8,8 @@ dist-*
 *.log
 GameLog-????-??-??.json
 GameLog-recuperacion-*.json
+MyGameJourney-????-??-??.json
+MyGameJourney-recuperacion-*.json
 .venv
 __pycache__
 

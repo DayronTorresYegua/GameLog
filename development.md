@@ -1,8 +1,8 @@
-# Desarrollo de GameLog
+# Desarrollo de MyGameJourney
 
 [Inicio](README.md) · [Guía de uso](guide.md) · [Supabase](supabase.md) · [Recursos gráficos](ARTE.md)
 
-GameLog usa React y Vite. El repositorio incluye el catálogo necesario para empezar. Las cuentas son opcionales y [Vercel](#publicación-en-vercel) sirve la aplicación en producción.
+MyGameJourney usa React y Vite. El repositorio incluye el catálogo necesario para empezar. Las cuentas son opcionales y [Vercel](#publicación-en-vercel) sirve la aplicación en producción.
 
 ## Ejecutar en local
 
@@ -24,7 +24,7 @@ Si no configuras [Supabase](supabase.md#cliente-web), puedes trabajar con la bib
 | `npm run build:vercel` | Genera la versión estática con el catálogo para el navegador en `dist-vercel/`. |
 | `npm test` | Ejecuta las pruebas de Node.js del catálogo, la biblioteca y los cambios en la nube. |
 
-En Windows, [Abrir GameLog.cmd](Abrir%20GameLog.cmd) abre la instancia local si ya está en marcha. Si hace falta, instala las dependencias y genera `dist/` antes de iniciar la vista previa. Cuando ya existe una compilación, ejecuta `npm run build` para incorporar cambios. Desarrollo y vista previa con `npm start` comparten el puerto 5173.
+En Windows, [Abrir MyGameJourney.cmd](Abrir%20MyGameJourney.cmd) abre la instancia local si ya está en marcha. Si hace falta, instala las dependencias y genera `dist/` antes de iniciar la vista previa. Cuando ya existe una compilación, ejecuta `npm run build` para incorporar cambios. Desarrollo y vista previa con `npm start` comparten el puerto 5173.
 
 ## Dónde está cada función
 
@@ -47,7 +47,7 @@ La [selección integrada](src/catalog.js) se combina con el índice de LaunchBox
 
 ### Actualización del catálogo
 
-El [flujo de GitHub Actions](.github/workflows/catalog.yml) está programado para los lunes a las 04:23 UTC. También puede iniciarse en **Actions → Actualizar catálogo de GameLog → Run workflow** sobre `main`.
+El [flujo de GitHub Actions](.github/workflows/catalog.yml) está programado para los lunes a las 04:23 UTC. También puede iniciarse en **Actions → Actualizar catálogo de MyGameJourney → Run workflow** sobre `main`.
 
 1. Descarga los metadatos de LaunchBox y ejecuta [el generador](server/build_catalog.py). La generación solo puede leer el repositorio. Los máximos son 192 MiB para el ZIP, 900 MiB para el XML, 12 MiB para el índice comprimido y 48 MiB para el JSON. Se exigen de 130.000 a 220.000 títulos y al menos 70.000 portadas.
 2. Ejecuta las pruebas de límites, instala las dependencias, ejecuta `npm test`, compila para Vercel y restaura una copia en Chrome. Entrega solo el índice y el módulo de plataformas como artefacto.
@@ -103,6 +103,6 @@ python tests/vercel.py --accounts
 
 ## Publicación en Vercel
 
-El repositorio oficial ya está conectado a [GameLog en Vercel](https://gamelog-app.vercel.app/). Los cambios en `main` activan el despliegue. [vercel.json](vercel.json) define la instalación con `npm ci`, las pruebas y la compilación con `npm test && npm run build:vercel`. Vercel publica `dist-vercel/`.
+El repositorio oficial ya está conectado a [MyGameJourney en Vercel](https://mygamejourney.vercel.app/). Los cambios en `main` activan el despliegue. [vercel.json](vercel.json) define la instalación con `npm ci`, las pruebas y la compilación con `npm test && npm run build:vercel`. Vercel publica `dist-vercel/`.
 
 Si el despliegue falla, revisa el registro de compilación en **Vercel → Deployments**. Si falta una actualización del catálogo, comprueba primero si GitHub Actions generó un cambio en `main`. Para cambiar de dominio, actualiza también [las direcciones de retorno de Supabase](supabase.md#direcciones-de-retorno).

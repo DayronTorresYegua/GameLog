@@ -1,4 +1,4 @@
-"""Run with Playwright for Python and a local GameLog server. Uses only isolated browser data."""
+"""Run with Playwright for Python and a local MyGameJourney server. Uses only isolated browser data."""
 from pathlib import Path
 import os
 import json
@@ -29,6 +29,35 @@ def load_library(page):
         }
     })""", games)
     page.reload(wait_until='networkidle')
+
+
+def check_language(browser):
+    for locale, width in [('fr-FR', 320), ('en-GB', 1366), ('es-MX', 390)]:
+        page = browser.new_page(locale=locale, viewport={'width': width, 'height': 820})
+        page.set_default_timeout(5000)
+        page.goto(BASE, wait_until='networkidle')
+        spanish = locale == 'es-MX'
+        expect(page).to_have_title(('Mi biblioteca' if spanish else 'My library') + ' · MyGameJourney')
+        expect(page.locator('html')).to_have_attribute('lang', 'es' if spanish else 'en')
+        if spanish:
+            page.get_by_role('button', name='Opciones de biblioteca').click()
+            page.get_by_label('Idioma').select_option('en')
+            page.reload(wait_until='networkidle')
+        expect(page.get_by_text('Your library is empty')).to_be_visible()
+        expect(page.locator('.tab').filter(has_text='Played').locator('.dot')).to_have_css('background-color', 'rgb(255, 145, 210)')
+        expect(page.locator('.tab').filter(has_text='Completed').locator('.dot')).to_have_css('background-color', 'rgb(102, 167, 255)')
+        page.get_by_label('Search my library').fill('Carpeta')
+        page.get_by_role('button', name='Library options').click()
+        page.get_by_label('Language').select_option('es')
+        expect(page.get_by_label('Buscar en mi biblioteca')).to_have_value('Carpeta')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.reload(wait_until='networkidle')
+        expect(page).to_have_title('Mi biblioteca · MyGameJourney')
+        page.get_by_role('button', name='Opciones de biblioteca').click()
+        page.get_by_label('Idioma').select_option('auto')
+        expect(page.locator('html')).to_have_attribute('lang', 'es' if spanish else 'en')
+        page.close()
+    print('Languages OK')
 
 
 def check_app(browser, width, height):
@@ -188,7 +217,7 @@ def check_app(browser, width, height):
 
 
 def check_conflict(browser):
-    context = browser.new_context()
+    context = browser.new_context(locale='es-ES')
     page1, page2 = context.new_page(), context.new_page()
     load_library(page1)
     page2.goto(BASE, wait_until='networkidle')
@@ -210,6 +239,7 @@ def check_conflict(browser):
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='chrome', headless=True)
+        check_language(browser)
         for width, height in [(1366, 850), (390, 844)]:
             check_app(browser, width, height)
         check_conflict(browser)

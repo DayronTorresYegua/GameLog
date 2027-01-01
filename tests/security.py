@@ -39,7 +39,7 @@ def restore(page, path):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome', headless=True)
-    context = browser.new_context()
+    context = browser.new_context(locale='es-ES')
     context.set_default_timeout(9000)
     context.add_init_script("""window.violations = []
       document.addEventListener('securitypolicyviolation', e => violations.push([e.effectiveDirective,e.blockedURI.slice(0,100),e.lineNumber,e.sourceFile]))

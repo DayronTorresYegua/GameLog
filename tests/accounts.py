@@ -99,7 +99,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome',headless=True)
     errors = []
     def new_page(width):
-        page = browser.new_page(viewport={'width':width,'height':820})
+        page = browser.new_page(locale='es-ES',viewport={'width':width,'height':820})
         page.set_default_timeout(6000)
         page.route(api+'/**',respond)
         page.add_init_script("""document.addEventListener('securitypolicyviolation',e =>

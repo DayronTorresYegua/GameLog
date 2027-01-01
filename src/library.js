@@ -4,7 +4,7 @@ import { systems } from './systems.js'
 
 export const states = {
   playing: { label: 'Jugando', tab: 'Jugando', color: '#46d79a' },
-  played: { label: 'Jugado', tab: 'Jugados', color: '#41d4ee' },
+  played: { label: 'Jugado', tab: 'Jugados', color: '#ff91d2' },
   completed: { label: 'Completado', tab: 'Completados', color: '#66a7ff' },
   planned: { label: 'Por jugar', tab: 'Por jugar', color: '#b194ff' },
   paused: { label: 'En pausa', tab: 'En pausa', color: '#f4bd53' },
@@ -31,8 +31,6 @@ export const sorts = {
   year: 'Año de salida',
 }
 
-const format = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: 'always' })
-export const number = value => format.format(value)
 export const normalize = value => value.toLowerCase().normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
@@ -42,7 +40,7 @@ export function matchesTitle(title, search) {
   return name.includes(words) || name.replaceAll(' ', '').includes(words.replaceAll(' ', ''))
 }
 
-export function filterAndSort(games, { query, platform, genre, status, sort, year }) {
+export function filterAndSort(games, { query, platform, genre, status, sort, year }, language = 'es') {
   const result = games.filter(game =>
     (!year || game.year === year) &&
     (!status || game.status === status) &&
@@ -51,7 +49,7 @@ export function filterAndSort(games, { query, platform, genre, status, sort, yea
     (!query || matchesTitle(game.title, query) || (game.original && matchesTitle(game.original, query)))
   )
   const recent = (a,b) => b.updated - a.updated
-  if (sort === 'title') return result.sort((a,b) => a.title.localeCompare(b.title, 'es', { numeric: true }))
+  if (sort === 'title') return result.sort((a,b) => a.title.localeCompare(b.title, language, { numeric: true }))
   if (['score', 'year'].includes(sort)) {
     return result.sort((a,b) => (b[sort] ?? -1) - (a[sort] ?? -1) || recent(a,b))
   }
@@ -61,7 +59,7 @@ export function filterAndSort(games, { query, platform, genre, status, sort, yea
 export const MiB = 1024 ** 2
 export const limits = { bytes: 32 * MiB, games: 10000, notes: 5000, title: 200, cover: 5 * MiB, profile: 10 * MiB }
 export class InvalidData extends Error {}
-const invalid = (message = 'Archivo no válido. Elige una copia JSON de GameLog.') => { throw new InvalidData(message) }
+const invalid = (message = 'Archivo no válido. Elige una copia JSON de MyGameJourney.') => { throw new InvalidData(message) }
 const sizeError = 'La copia supera 32 MiB. Usa la herramienta de migración de copias descrita en la guía.'
 const launchbox = /^https:\/\/images\.launchbox-app\.com\/(?:r2_)?[\da-f-]+\.(jpg|jpeg|png)$/i
 export function launchboxCover(file) {
@@ -163,7 +161,7 @@ export function prepareBackup(text, recover = true) {
     if (recover && typeof g?.cover === 'string' && !launchbox.test(g.cover) &&
         /^https:\/\/images\.launchbox-app\.com\/[\w.-]{1,255}$/i.test(g.cover)) {
       g.cover = ''
-      changes.push('Se omitirá la portada incompatible de «' + g.title + '».')
+      changes.push({ message: 'Se omitirá la portada incompatible de «{title}».', title: g.title })
     }
     validateGame(g)
     if (g.example) continue
@@ -176,7 +174,7 @@ export function prepareBackup(text, recover = true) {
         title = g.title.slice(0, limits.title - suffix.length).replace(/[\uD800-\uDBFF]$/, '') + suffix
       } while (titles.has(normalize(title)))
       suffixes.set(name, i)
-      changes.push('«' + g.title + '» se guardará como «' + title + '».')
+      changes.push({ message: '«{title}» se guardará como «{newTitle}».', title: g.title, newTitle: title })
       g.title = title
     }
     titles.add(normalize(g.title))
@@ -192,7 +190,7 @@ export function parseBackup(text) {
 }
 
 export function exportLibrary(games) {
-  downloadJSON(serializeLibrary(games), 'GameLog')
+  downloadJSON(serializeLibrary(games), 'MyGameJourney')
 }
 
 export function downloadJSON(text, name) {

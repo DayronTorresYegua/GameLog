@@ -1,4 +1,4 @@
-name: Actualizar catálogo de GameLog
+name: Actualizar catálogo de MyGameJourney
 on:
   schedule:
     - cron: '23 4 * * 1'

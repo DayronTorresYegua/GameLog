@@ -1,6 +1,7 @@
+import { useLanguage } from './Language.jsx'
 import { useState, useRef, useEffect, useLayoutEffect, useId } from 'react'
 import { ArrowLeft, ChevronDown, Check, Gamepad2, Star, X } from 'lucide-react'
-import { states, number } from './library.js'
+import { states } from './library.js'
 import { FilterIcon } from './FilterIcon.jsx'
 
 export function Popup({ trigger, label, title, className = '', buttonClass = '', align = 'left', children }) {
@@ -52,11 +53,16 @@ export function Popup({ trigger, label, title, className = '', buttonClass = '',
 }
 
 export function Choice({ label, value, options, onChange, icon, align, className = '' }) {
-  const shown = value ? options[value] : label
+  const { t, language } = useLanguage()
+  const shown = value ? t(options[value]) : label
+  const items = Object.entries(options).map(([key, text]) => [key, t(text)])
+  if (className.startsWith('genre') || className.startsWith('platform')) {
+    items.sort(([a, x], [b, y]) => !a ? -1 : !b ? 1 : x.localeCompare(y, language, { numeric: true }))
+  }
   return <Popup label={shown === label ? label : label + ' · ' + shown}
     trigger={<>{icon}<span>{shown}</span><ChevronDown size={15}/></>}
     className={'visual-choice ' + className} buttonClass="control" align={align}>
-    {Object.entries(options).map(([key, text]) => <button key={key} type="button"
+    {items.map(([key, text]) => <button key={key} type="button"
       className={value === key ? 'selected' : ''} onClick={() => onChange(key)}>
       <FilterIcon value={key} platform={className.startsWith('platform')}/>
       {text}{value === key && <Check size={16}/>}
@@ -65,6 +71,7 @@ export function Choice({ label, value, options, onChange, icon, align, className
 }
 
 export function Dialog({ title, children, back, close, className = '' }) {
+  const { t } = useLanguage()
   const panel = useRef(null)
   const titleId = useId()
   useEffect(() => {
@@ -78,9 +85,9 @@ export function Dialog({ title, children, back, close, className = '' }) {
     onCancel={event => { event.preventDefault(); close() }}>
     <div className="dialog-content">
       <div className="dialog-heading">
-        {back && <button className="icon-btn" type="button" onClick={back} aria-label="Volver"><ArrowLeft size={20}/></button>}
+        {back && <button className="icon-btn" type="button" onClick={back} aria-label={t('Volver')}><ArrowLeft size={20}/></button>}
         <h2 id={titleId}>{title}</h2>
-        <button type="button" className="icon-btn" onClick={close} aria-label="Cerrar"><X size={21}/></button>
+        <button type="button" className="icon-btn" onClick={close} aria-label={t('Cerrar')}><X size={21}/></button>
       </div>
       {children}
     </div>
@@ -88,18 +95,21 @@ export function Dialog({ title, children, back, close, className = '' }) {
 }
 
 export function StateLabel({ status }) {
-  return <><i className="dot" style={{ background: states[status].color }}/>{states[status].label}</>
+  const { t } = useLanguage()
+  return <><i className="dot" style={{ background: states[status].color }}/>{t(states[status].label)}</>
 }
 
 export function Rating({ score }) {
+  const { number } = useLanguage()
   if (score === null) return null
   return <span className="rating"><Star size={14} fill="currentColor"/>{number(score)}</span>
 }
 
 export function Cover({ game, eager = false }) {
+  const { t } = useLanguage()
   const [failed, setFailed] = useState('')
   return game.cover && failed !== game.cover
     ? <img className="cover" src={game.cover.startsWith('/covers/') ? '.' + game.cover : game.cover} alt="" draggable="false"
         loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(game.cover)}/>
-    : <span className="blank-cover"><Gamepad2/>{game.title || 'Sin portada'}</span>
+    : <span className="blank-cover"><Gamepad2/>{game.title || t('Sin portada')}</span>
 }

@@ -1,12 +1,16 @@
-# Guía de uso de GameLog
+# Guía de uso de MyGameJourney
 
-[Abrir GameLog](https://gamelog-app.vercel.app/) · [Inicio del repositorio](README.md)
+MyGameJourney usa español si el idioma principal de tu navegador es español e inglés en los demás casos. Abre el menú del avatar y elige **Idioma** para cambiar entre **Español**, **English** y **Automático**. La selección se guarda en ese navegador. Tus juegos, notas y copias anteriores de GameLog se conservan.
+
+[Abrir MyGameJourney](https://mygamejourney.vercel.app/) · [Inicio del repositorio](README.md)
+
+Si usabas la [dirección anterior](https://gamelog-app.vercel.app/), inicia sesión de nuevo en MyGameJourney para acceder a tu biblioteca en la nube. Si jugabas sin cuenta, abre la dirección anterior en el navegador habitual, exporta la biblioteca e importa la copia en la nueva dirección antes de añadir juegos. La importación reemplaza la biblioteca de destino.
 
 [Buscar y añadir](#buscar-y-añadir-juegos) · [Biblioteca](#organizar-tu-biblioteca) · [Perfil](#personalizar-el-perfil) · [Cuenta](#cuentas-y-sincronización) · [Copias](#exportar-e-importar-una-copia)
 
 ## Buscar y añadir juegos
 
-**Explorar** busca en el catálogo de GameLog. **Biblioteca** busca entre los juegos que ya has guardado. Si escribes un título en la biblioteca, también puedes seguir el enlace **Buscar «…» en el catálogo de juegos**.
+**Explorar** busca en el catálogo de MyGameJourney. **Biblioteca** busca entre los juegos que ya has guardado. Si escribes un título en la biblioteca, también puedes seguir el enlace **Buscar «…» en el catálogo de juegos**.
 
 1. En **Explorar**, escribe el título o combina los filtros de plataforma, género y año de salida. Prueba con `pokemon esmeralda` para buscar sin tildes. Si faltan resultados, pulsa **Ver más juegos**.
 2. Pulsa **Añadir** en la portada. Si el juego ya está en tu biblioteca, la portada muestra su estado y abre la ficha para editarla.
@@ -72,13 +76,13 @@ La biblioteca local y la de la cuenta se guardan por separado. Haz la primera co
 
 1. Inicia sesión en una cuenta que aún no haya guardado juegos ni cambios de perfil.
 2. Si hay datos locales, verás **Copiar a mi cuenta**. Pulsa el botón, comprueba el correo de destino y la cantidad de juegos, y confirma.
-3. Abre GameLog en otro dispositivo e inicia sesión con la misma cuenta. Verás los juegos y el perfil, incluidas las imágenes y sus encuadres.
+3. Abre MyGameJourney en otro dispositivo e inicia sesión con la misma cuenta. Verás los juegos y el perfil, incluidas las imágenes y sus encuadres.
 
 Los originales permanecen en el navegador. Si la cuenta ya tiene datos, puedes [importar una copia](#exportar-e-importar-una-copia) para sustituir los juegos. No hay fusión automática de colecciones.
 
 ### Guardar desde varios dispositivos
 
-Los cambios en la cuenta requieren conexión. GameLog comprueba si hay novedades al volver a la pestaña y cada 30 segundos mientras esté visible y sin diálogos abiertos. Si otro dispositivo guardó antes, cierra la ficha, revisa los cambios y vuelve a aplicar los tuyos.
+Los cambios en la cuenta requieren conexión. MyGameJourney comprueba si hay novedades al volver a la pestaña y cada 30 segundos mientras esté visible y sin diálogos abiertos. Si otro dispositivo guardó antes, cierra la ficha, revisa los cambios y vuelve a aplicar los tuyos.
 
 **Cerrar sesión** vuelve a la biblioteca local de ese navegador. En un equipo compartido, recuerda que los datos locales seguirán disponibles.
 
@@ -88,7 +92,7 @@ Sin cuenta, los juegos y el perfil se guardan en el navegador mediante IndexedDB
 
 **La importación reemplaza todos los juegos de destino.** Si estás conectado, el reemplazo afecta a la colección de tu cuenta en todos tus dispositivos. Exporta primero una copia del destino si quieres conservarla.
 
-1. En la biblioteca de origen, abre el menú del avatar y pulsa **Exportar biblioteca**. Guarda el archivo `GameLog-AAAA-MM-DD.json`.
+1. En la biblioteca de origen, abre el menú del avatar y pulsa **Exportar biblioteca**. Guarda el archivo `MyGameJourney-AAAA-MM-DD.json`.
 2. En el destino, comprueba si estás usando la cuenta o la biblioteca local. Elige **Importar copia** y selecciona el archivo.
 3. Revisa la cantidad de juegos y confirma con **Reemplazar biblioteca**.
 
@@ -96,7 +100,7 @@ El archivo incluye las fichas, sus notas y las portadas que subiste. El nombre, 
 
 ### Recuperar copias antiguas
 
-Antes de confirmar, revisa los ajustes propuestos. Si dos títulos coinciden al ignorar acentos o puntuación, GameLog propone añadir un número al segundo y conserva ambas fichas. Para una portada antigua de LaunchBox con nombre incompatible puedes aceptar la importación sin esa imagen o cancelar. El archivo original permanece intacto. Si otra pestaña cambia la biblioteca o el perfil mientras confirmas, revisa los datos actuales antes de reemplazarlos.
+Antes de confirmar, revisa los ajustes propuestos. Si dos títulos coinciden al ignorar acentos o puntuación, MyGameJourney propone añadir un número al segundo y conserva ambas fichas. Para una portada antigua de LaunchBox con nombre incompatible puedes aceptar la importación sin esa imagen o cancelar. El archivo original permanece intacto. Si otra pestaña cambia la biblioteca o el perfil mientras confirmas, revisa los datos actuales antes de reemplazarlos.
 
 Cada copia admite hasta **32 MiB y 10.000 juegos**, con títulos de hasta 200 caracteres y notas de hasta 5.000. Cada portada admite 5 MiB y cada imagen de perfil, 10 MiB. Usa imágenes de hasta 8.192 píxeles por lado y 24 megapíxeles. Al subirlas desde el editor, la aplicación las vuelve a codificar y reduce su lado mayor a 1.200 píxeles para las portadas, 768 para el avatar y 2.048 para el fondo.
 

@@ -1,3 +1,4 @@
+import { useLanguage } from './Language.jsx'
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { Cloud, LoaderCircle, LogIn, LogOut } from 'lucide-react'
 import { cloud, redirectTo } from './cloud.js'
@@ -15,6 +16,7 @@ async function available(username) {
 }
 
 export function Session({ children }) {
+  const { t } = useLanguage()
   const [user, setUser] = useState(cloud ? undefined : null)
   const [warning, setWarning] = useState('')
   const sessionId = useRef(0)
@@ -41,22 +43,23 @@ export function Session({ children }) {
     })
     return () => data.subscription.unsubscribe()
   }, [])
-  if (user === undefined) return <div className="loading" role="status">Comprobando sesión…</div>
+  if (user === undefined) return <div className="loading" role="status">{t('Comprobando sesión…')}</div>
   if (recovery) return <AccountDialog initial="update" close={() => setRecovery(false)}/>
   return <Logout.Provider value={logout}>
     {warning && <div className="sync-banner" role="alert">
-      {user ? 'La sesión sigue abierta en este navegador.' : 'Sesión cerrada en este navegador.'} {warning}
-      <button onClick={() => setWarning('')}>Cerrar aviso</button>
+      {user ? t('La sesión sigue abierta en este navegador.') : t('Sesión cerrada en este navegador.')} {t(warning)}
+      <button onClick={() => setWarning('')}>{t('Cerrar aviso')}</button>
     </div>}
     {children(user)}
   </Logout.Provider>
 }
 
 export function AccountButton({ user, login }) {
+  const { t } = useLanguage()
   const logout = useContext(Logout)
   if (!cloud) return null
-  if (!user) return <button onClick={login}><LogIn/>Iniciar sesión</button>
-  return <button onClick={logout}><LogOut/>Cerrar sesión</button>
+  if (!user) return <button onClick={login}><LogIn/>{t('Iniciar sesión')}</button>
+  return <button onClick={logout}><LogOut/>{t('Cerrar sesión')}</button>
 }
 
 const titles = {
@@ -64,6 +67,7 @@ const titles = {
 }
 
 export function AccountDialog({ close, initial = 'login' }) {
+  const { t } = useLanguage()
   const [mode, setMode] = useState(initial)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -110,31 +114,31 @@ export function AccountDialog({ close, initial = 'login' }) {
       else setError('No se pudo completar la solicitud. Comprueba los datos y la conexión.')
     } finally { setBusy(false) }
   }
-  return <Dialog title={titles[mode]} className="account edit-dialog" close={close}>
-    {sent ? <p role="status">{sent}</p> : <form onSubmit={submit}>
-      {(login || register) && <p>Guarda tu biblioteca y tu perfil en la nube para acceder desde otros dispositivos.</p>}
-      {register && <label>Nombre de usuario
+  return <Dialog title={t(titles[mode])} className="account edit-dialog" close={close}>
+    {sent ? <p role="status">{t(sent)}</p> : <form onSubmit={submit}>
+      {(login || register) && <p>{t('Guarda tu biblioteca y tu perfil en la nube para acceder desde otros dispositivos.')}</p>}
+      {register && <label>{t('Nombre de usuario')}
         <input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false}
           required pattern="[A-Za-z0-9_]{3,24}" maxLength={24} aria-describedby="username-help"/>
-        <small id="username-help">De 3 a 24 caracteres. Usa letras de la A a la Z, números o guion bajo.</small>
+        <small id="username-help">{t('De 3 a 24 caracteres. Usa letras de la A a la Z, números o guion bajo.')}</small>
       </label>}
-      {mode !== 'update' && <label>Correo electrónico
+      {mode !== 'update' && <label>{t('Correo electrónico')}
         <input type="email" name="email" autoComplete="email" data-initial-focus required/>
       </label>}
-      {mode !== 'reset' && <label>Contraseña
+      {mode !== 'reset' && <label>{t('Contraseña')}
         <input type="password" name="password" required minLength={login ? 1 : 8}
-          placeholder={login ? '' : 'Mínimo 8 caracteres'} autoComplete={login ? 'current-password' : 'new-password'}/>
+          placeholder={login ? '' : t('Mínimo 8 caracteres')} autoComplete={login ? 'current-password' : 'new-password'}/>
       </label>}
-      {error && <span className="form-error" role="alert">{error}</span>}
+      {error && <span className="form-error" role="alert">{t(error)}</span>}
       <button className="primary" type="submit" disabled={busy}>
-        {busy ? <LoaderCircle className="spin" size={16}/> : <Cloud size={16}/>}{titles[mode]}
+        {busy ? <LoaderCircle className="spin" size={16}/> : <Cloud size={16}/>}{t(titles[mode])}
       </button>
     </form>}
     {mode !== 'update' && <div className="account-links">
       <button disabled={busy} onClick={() => change(login ? 'register' : 'login')}>
-        {login ? 'Crear cuenta' : 'Volver al inicio de sesión'}
+        {login ? t('Crear cuenta') : t('Volver al inicio de sesión')}
       </button>
-      {login && <button disabled={busy} onClick={() => change('reset')}>Olvidé mi contraseña</button>}
+      {login && <button disabled={busy} onClick={() => change('reset')}>{t('Olvidé mi contraseña')}</button>}
     </div>}
   </Dialog>
 }

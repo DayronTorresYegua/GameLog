@@ -1,12 +1,12 @@
-# Recursos gráficos de GameLog
+# Recursos gráficos de MyGameJourney
 
 [Inicio](README.md) · [Personalizar el perfil](guide.md#personalizar-el-perfil) · [Desarrollo](development.md)
 
 ## Identidad visual
 
-<img src="public/mark.svg" alt="Monograma GL de GameLog" width="72" height="72">
+<img src="public/mark.svg" alt="Monograma MJ de MyGameJourney" width="72" height="72">
 
-- **Logotipo.** [mark.svg](public/mark.svg) contiene las letras GL. La cabecera y el icono de la pestaña usan el mismo archivo.
+- **Logotipo.** [mark.svg](public/mark.svg) contiene las letras MJ. La cabecera y el icono de la pestaña usan el mismo archivo.
 - **Avatar.** El componente [Avatar](src/ProfileImage.jsx) muestra la foto elegida, la inicial del nombre o un mando de [Lucide](https://lucide.dev/icons/gamepad-2) si faltan ambos.
 - **Cabecera.** El perfil sin personalizar usa un degradado azul definido en [responsive.css](src/responsive.css). La paleta general está en [styles.css](src/styles.css). Las fotos y los fondos que el usuario elige se guardan en su perfil.
 

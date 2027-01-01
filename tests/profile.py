@@ -6,7 +6,7 @@ Path('.test-results').mkdir(exist_ok=True)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome', headless=True)
     for width in [1440,390]:
-        page = browser.new_page(has_touch=width < 500, viewport={'width': width, 'height': 850})
+        page = browser.new_page(locale='es-ES',has_touch=width < 500, viewport={'width': width, 'height': 850})
         page.add_init_script("""window.violations = []
           document.addEventListener('securitypolicyviolation',e => violations.push(e.effectiveDirective))""")
         page.goto(os.environ.get('GAMELOG_URL','http://127.0.0.1:5173/'),wait_until='networkidle')
