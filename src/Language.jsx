@@ -10,13 +10,13 @@ function savedPreference() {
     const saved = localStorage.getItem(key)
     if (saved === 'en' || saved === 'es') return saved
   } catch { /* Storage may be disabled. */ }
-  return 'auto'
+  return null
 }
 
 export function LanguageProvider({ children }) {
   const [preference, setPreference] = useState(savedPreference)
   const [browser, setBrowser] = useState(browserLanguage)
-  const language = preference === 'auto' ? browser : preference
+  const language = preference ?? browser
   useEffect(() => {
     const update = () => setBrowser(browserLanguage())
     window.addEventListener('languagechange', update)
@@ -36,12 +36,11 @@ export function LanguageProvider({ children }) {
     function changeLanguage(next) {
       setPreference(next)
       try {
-        if (next === 'auto') localStorage.removeItem(key)
-        else localStorage.setItem(key, next)
+        localStorage.setItem(key, next)
       } catch { /* Keep the choice in memory. */ }
     }
-    return { language, preference, changeLanguage, t, number: formatter.format }
-  }, [language, preference])
+    return { language, changeLanguage, t, number: formatter.format }
+  }, [language])
 
   useEffect(() => {
     document.documentElement.lang = language

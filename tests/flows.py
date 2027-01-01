@@ -39,10 +39,15 @@ def check_language(browser):
         spanish = locale == 'es-MX'
         expect(page).to_have_title(('Mi biblioteca' if spanish else 'My library') + ' · MyGameJourney')
         expect(page.locator('html')).to_have_attribute('lang', 'es' if spanish else 'en')
+        page.get_by_role('button', name='Opciones de biblioteca' if spanish else 'Library options').click()
+        picker = page.get_by_label('Idioma' if spanish else 'Language')
+        expect(picker.locator('option')).to_have_text(['Español', 'English'])
+        expect(picker).to_have_value('es' if spanish else 'en')
         if spanish:
-            page.get_by_role('button', name='Opciones de biblioteca').click()
-            page.get_by_label('Idioma').select_option('en')
+            picker.select_option('en')
             page.reload(wait_until='networkidle')
+        else:
+            page.keyboard.press('Escape')
         expect(page.get_by_text('Your library is empty')).to_be_visible()
         expect(page.locator('.tab').filter(has_text='Played').locator('.dot')).to_have_css('background-color', 'rgb(255, 145, 210)')
         expect(page.locator('.tab').filter(has_text='Completed').locator('.dot')).to_have_css('background-color', 'rgb(102, 167, 255)')
@@ -54,8 +59,7 @@ def check_language(browser):
         page.reload(wait_until='networkidle')
         expect(page).to_have_title('Mi biblioteca · MyGameJourney')
         page.get_by_role('button', name='Opciones de biblioteca').click()
-        page.get_by_label('Idioma').select_option('auto')
-        expect(page.locator('html')).to_have_attribute('lang', 'es' if spanish else 'en')
+        expect(page.get_by_label('Idioma')).to_have_value('es')
         page.close()
     print('Languages OK')
 

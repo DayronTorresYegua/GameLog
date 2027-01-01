@@ -1,6 +1,6 @@
 # Guía de uso de MyGameJourney
 
-MyGameJourney usa español si el idioma principal de tu navegador es español e inglés en los demás casos. Abre el menú del avatar y elige **Idioma** para cambiar entre **Español**, **English** y **Automático**. La selección se guarda en ese navegador. Tus juegos, notas y copias anteriores de GameLog se conservan.
+MyGameJourney usa español si el idioma principal de tu navegador es español e inglés en los demás casos. Abre el menú del avatar y elige **Idioma** para cambiar entre **Español** y **English**. La selección se guarda en ese navegador. Tus juegos, notas y copias anteriores de GameLog se conservan.
 
 [Abrir MyGameJourney](https://mygamejourney.vercel.app/) · [Inicio del repositorio](README.md)
 

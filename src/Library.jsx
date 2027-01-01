@@ -19,7 +19,7 @@ const pages = {
 }
 
 export function Header({ user, login, profile, editProfile, page, navigate, add, backup, restore }) {
-  const { t, preference, changeLanguage } = useLanguage()
+  const { t, language, changeLanguage } = useLanguage()
   return <header className="site-header">
     <div className="header-art">
       {profile.background && <ProfileImage src={profile.background} crop={profile.backgroundCrop}/>}
@@ -40,8 +40,7 @@ export function Header({ user, login, profile, editProfile, page, navigate, add,
           <button onClick={editProfile}><UserRoundPen/>{t('Editar perfil')}</button>
           <label className="language-picker">
             <Languages size={16}/>{t('Idioma')}
-            <select value={preference} onChange={event => changeLanguage(event.target.value)}>
-              <option value="auto">{t('Automático')}</option>
+            <select value={language} onChange={event => changeLanguage(event.target.value)}>
               <option value="es" lang="es">Español</option>
               <option value="en" lang="en">English</option>
             </select>

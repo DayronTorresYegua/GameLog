@@ -185,7 +185,6 @@ export default {
   'Cerrar': 'Close',
   'Sin portada': 'No cover',
   'Idioma': 'Language',
-  'Automático': 'Automatic',
   'Jugando': 'Playing',
   'Jugado': 'Played',
   'Jugados': 'Played',
